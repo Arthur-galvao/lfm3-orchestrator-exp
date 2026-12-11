@@ -1,0 +1,7 @@
+CANDIDATE sft_seed_full comp 0.6915 ask 0.4089 prem 0.0
+CANDIDATE sft_v2_partial_630 comp 0.832 ask 0.0133 prem 0.3417
+CANDIDATE soup_a50 comp 0.7975 ask 0.1467 prem 0.2889
+CANDIDATE soup_a25 comp 0.832 ask 0.0333 prem 0.3333
+CANDIDATE soup_a75 comp 0.7828 ask 0.2178 prem 0.1556
+CANDIDATE sft_v3_balanced comp 0.7717 ask 0.16 prem 0.2889
+WARN_NO_CANDIDATE_MEETS_CONSTRAINTS

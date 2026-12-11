@@ -1,0 +1,11 @@
+{
+  "hard_only_remaining": true,
+  "varied_prompt": true,
+  "policy_start_attempt": 1006,
+  "targets": {
+    "pt:hard": 655,
+    "en:hard": 281,
+    "pt:other": 45,
+    "en:other": 19
+  }
+}

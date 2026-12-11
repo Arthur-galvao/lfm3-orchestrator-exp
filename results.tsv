@@ -1,0 +1,27 @@
+timestamp_utc	run_id	split	n	composite	format_valid	mode_acc	over_asking_rate	premature_dispatch_rate	routing_score	parallel_score	question_score	brief_score	avg_think_tokens	avg_answer_tokens	sec_per_sample	adapter	few_shot
+2026-12-02T05:32:44Z	preflight_base_1	id	1	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	1.0	41.65	none	True
+2026-12-02T05:36:45Z	preflight_nocache_1	id	1	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	657.0	88.44	none	True
+2026-12-02T05:47:32Z	sft_smoke2_val	val	1	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	126.0	0.0	14.42	outputs/sft_smoke2_20261202/final	False
+2026-12-02T06:00:16Z	sft_seed_val_pilot	val	3	0.9175	1.0	1.0	0.0	0.0	1.0	1.0	0.45	1.0	34.0	95.7	24.16	outputs/sft_seed_20261202/final	False
+2026-12-02T08:14:58Z	base_fewshot_full	id	90	0.0711	0.0778	0.0778	0.0	0.0	0.0	0.0	0.8429	0.0	630.7	17.8	88.63	none	True
+2026-12-02T10:26:35Z	base_fewshot_full	ood	90	0.0394	0.0444	0.0444	0.0	0.0	0.0	0.0	0.7937	0.0	637.7	15.9	87.51	none	True
+2026-12-02T10:58:00Z	sft_seed_full	id	90	0.7499	0.9889	0.8111	0.32	0.0	0.9131	0.8621	0.6494	0.8788	33.1	88.6	20.65	outputs/sft_seed_20261202/final	False
+2026-12-02T11:27:47Z	sft_seed_full	ood	90	0.7385	1.0	0.8	0.36	0.0	0.7552	0.8047	0.7044	0.8646	33.0	89.7	19.84	outputs/sft_seed_20261202/final	False
+2026-12-02T15:51:31Z	grpo_smoke4_reload	val	1	0.7525	1.0	1.0	0.0	0.0	0.0	0.0	0.45	0.0	33.0	66.0	17.18	outputs/grpo_smoke4_20261202/final	False
+2026-12-02T20:16:26Z	sft_v2_partial_val_smoke	val	1	0.7525	1.0	1.0	0.0	0.0	0.0	0.0	0.45	0.0	33.0	74.0	24.49	outputs/sft_v2_partial/final	False
+2026-12-02T20:59:04Z	sft_v2_partial_630	id	90	0.8442	1.0	0.9778	0.04	0.0	0.7646	0.9594	0.5875	0.6632	32.6	96.2	28.0	outputs/sft_v2_partial/final	False
+2026-12-02T21:39:18Z	sft_v2_partial_630	ood	90	0.852	1.0	0.9889	0.0	0.025	0.7	1.0	0.6333	0.6067	32.5	97.2	26.79	outputs/sft_v2_partial/final	False
+2026-12-02T23:23:21Z	soup_a50	id	90	0.7855	1.0	0.8778	0.22	0.0	0.8436	0.8667	0.5944	0.8462	32.8	89.3	25.3	outputs/soup_a50	False
+2026-12-02T23:23:54Z	soup_a25	id	90	0.8571	1.0	0.9667	0.06	0.0	0.8106	0.9447	0.615	0.8191	32.6	93.5	26.31	outputs/soup_a25	False
+2026-12-02T23:24:30Z	soup_a75	id	90	0.7704	0.9889	0.8333	0.28	0.0	0.8917	0.8736	0.6615	0.8889	32.9	88.5	25.27	outputs/soup_a75	False
+2026-12-03T00:02:29Z	soup_a50	ood	90	0.7869	0.9889	0.8667	0.22	0.0	0.8846	0.85	0.6192	0.8846	32.7	91.5	25.61	outputs/soup_a50	False
+2026-12-03T00:03:11Z	soup_a75	ood	90	0.769	0.9778	0.8444	0.24	0.0	0.8459	0.8068	0.6615	0.8559	32.8	90.6	25.33	outputs/soup_a75	False
+2026-12-03T00:03:39Z	soup_a25	ood	90	0.8437	0.9889	0.9667	0.04	0.0	0.725	1.0	0.6192	0.7361	32.5	94.2	26.1	outputs/soup_a25	False
+2026-12-03T02:36:51Z	soup_a35	stress	90	0.8	0.9889	0.8444	0.0	0.9333								outputs/soup_a35	False
+2026-12-03T02:37:36Z	soup_a60	stress	90	0.8301	0.9222	0.8444	0.0267	0.7333								outputs/soup_a60	False
+2026-12-03T03:55:00Z	sft_v3_balanced	stress	90	0.8167	0.9889	0.8556	0.0	0.8667								outputs/sft_v3_balanced/final	False
+2026-12-03T03:56:16Z	soup3_a	stress	90	0.8187	0.9889	0.8556	0.0	0.8667								outputs/soup3_a	False
+2026-12-03T03:57:16Z	soup3_b	stress	90	0.8113	1.0	0.8444	0.0	0.9333								outputs/soup3_b	False
+2026-12-03T03:57:53Z	sft_v3_balanced	ood	90	0.6997	0.9444	0.7889	0.28	0.0	0.8102	0.8556	0.56	0.7546	32.6	91.7	43.06	outputs/sft_v3_balanced/final	False
+2026-12-03T03:57:55Z	soup3_c	stress	90	0.821	1.0	0.8556	0.0	0.8667								outputs/soup3_c	False
+2026-12-03T03:58:21Z	sft_v3_balanced	id	90	0.7988	1.0	0.8889	0.2	0.0	0.9125	0.87	0.5875	0.8292	32.5	93.6	43.9	outputs/sft_v3_balanced/final	False

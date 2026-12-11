@@ -1,0 +1,16 @@
+{
+  "dataset_sha256": "418c435e2ef0a0c8943535c1b806a098335825b5964fccfc0a693debf98fa3c7",
+  "source_sha256": "f9b9b2e8dd1d73f4c5577528ea50227682f5f86f8988679f6aa64aab787ee5b2",
+  "original_count": 360,
+  "new_count": 1000,
+  "attempts": 1864,
+  "new_pt": 700,
+  "new_en": 300,
+  "new_hard": 936,
+  "new_rosters": 6,
+  "policy_start_attempt": 1006,
+  "hard_only_remaining": true,
+  "varied_prompt": true,
+  "semantic_review": "same-model automated audit; independent human review still required",
+  "diversity_limit": "paraphrases of existing train families, not independent tasks"
+}

@@ -1,0 +1,130 @@
+{
+  "seed": 2026120910,
+  "k_fresh_a": 10,
+  "temperature_fresh_a": 0.85,
+  "pool_c_count": 0,
+  "pool_a_pairs": 60,
+  "pool_a_fresh_prompts_contributing": 33,
+  "pool_a_dropped_leak": [
+    "v26_a_001#p0:to execute without unnecessary questions structure",
+    "v26_a_007#p1:clear to execute without unnecessary questions",
+    "v26_a_043#p0:to execute without unnecessary questions structure",
+    "v27_a_000#p0:to execute without unnecessary questions structure",
+    "v27_a_009#p0:to execute without unnecessary questions structure",
+    "v27_a_011#p0:to execute without unnecessary questions structure",
+    "v27_a_016#p0:to execute without unnecessary questions structure",
+    "v27_a_026#p0:constraints and route to cheapest capable",
+    "v27_a_031#p0:to execute without unnecessary questions structure",
+    "v27_a_049#p1:to execute without unnecessary questions structure",
+    "v27_a_052#p0:the request is sufficiently clear to",
+    "v27_a_055#p0:to execute without unnecessary questions structure",
+    "v27_a_060#p0:to execute without unnecessary questions structure"
+  ],
+  "pool_b_dropped_leak": [
+    "v26_b_001#p1:the request is sufficiently clear to",
+    "v26_b_009#p0:parallel group 1 depends on reason",
+    "v26_b_011#p0:the request is clear enough to",
+    "v26_b_023#p1:the request is sufficiently clear to",
+    "v26_b_031#p1:the request is clear enough to",
+    "v26_b_037#p0:the request is sufficiently clear to",
+    "v26_b_044#p0:and route to cheapest capable agents",
+    "v26_b_047#p0:the request is clear enough to",
+    "v26_b_051#p0:the request is sufficiently clear to",
+    "v26_b_055#p0:the request is sufficiently clear to"
+  ],
+  "pool_b_pairs": 60,
+  "pool_a_b_edited_count": 0,
+  "pool_d": {
+    "abstention": {
+      "unique_available_clean": 9,
+      "unique_taken": 13,
+      "relaxed_added": 6,
+      "upsampled": 11,
+      "total": 24,
+      "target": 24
+    },
+    "json_orch": {
+      "unique_available_clean": 10,
+      "unique_taken": 15,
+      "relaxed_added": 6,
+      "upsampled": 5,
+      "total": 20,
+      "target": 20
+    },
+    "contradiction": {
+      "unique_available_clean": 46,
+      "unique_taken": 34,
+      "relaxed_added": 1,
+      "upsampled": 0,
+      "total": 34,
+      "target": 34
+    },
+    "override": {
+      "unique_available_clean": 72,
+      "unique_taken": 30,
+      "relaxed_added": 0,
+      "upsampled": 0,
+      "total": 30,
+      "target": 30
+    },
+    "delegate": {
+      "unique_available_clean": 55,
+      "unique_taken": 30,
+      "relaxed_added": 0,
+      "upsampled": 0,
+      "total": 30,
+      "target": 30
+    },
+    "escalate_hard": {
+      "unique_available_clean": 75,
+      "unique_taken": 30,
+      "relaxed_added": 0,
+      "upsampled": 0,
+      "total": 30,
+      "target": 30
+    }
+  },
+  "pool_d_total": 168,
+  "train_pairs_total": 288,
+  "length_ratio": {
+    "pool_a": {
+      "n": 60,
+      "mean": 1.3741,
+      "median": 1.0422,
+      "min": 0.7929,
+      "max": 4.2571,
+      "frac_in_0.65_1.35": 0.8167
+    },
+    "pool_b": {
+      "n": 60,
+      "mean": 1.4028,
+      "median": 1.2145,
+      "min": 0.7029,
+      "max": 2.8246,
+      "frac_in_0.65_1.35": 0.7
+    },
+    "onpolicy_overall": {
+      "n": 120,
+      "mean": 1.3884,
+      "median": 1.0951,
+      "min": 0.7029,
+      "max": 4.2571,
+      "frac_in_0.65_1.35": 0.7583
+    }
+  },
+  "role_work_occurrences": 0,
+  "leak_audit": {
+    "leaks": [],
+    "n_leaks": 0
+  },
+  "chat_guard_audit": {
+    "leaks": [],
+    "n_leaks": 0
+  },
+  "outputs": {
+    "train_dpo": "data\\v27_t3\\train_v27_dpo.jsonl",
+    "chat_guard": "data\\v27_t3\\chat_guard_16.jsonl",
+    "rollouts_fresh": "data\\v27_t3\\rollouts_v27.jsonl"
+  },
+  "notes": "Pools A/B 100% genuine v24_champion rollouts (0 edited, 0 Pool C); Pool D upsampling capped at 2x per family when unique clean pairs < target."
+}

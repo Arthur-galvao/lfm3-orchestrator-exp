@@ -1,0 +1,2 @@
+# Keep data byte-identical so published SHA-256 values hold on Windows.
+*.jsonl -text

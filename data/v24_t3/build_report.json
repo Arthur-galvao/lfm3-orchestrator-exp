@@ -1,0 +1,99 @@
+{
+  "seed": 20261208,
+  "counts": {
+    "train_sft": 1781,
+    "val_sft": 110,
+    "dpo_seed": 250,
+    "rft_prompts": 240,
+    "val_structural": 48,
+    "v23_clean_train": 1127,
+    "synthetic": 120
+  },
+  "exec_v21_replay": {
+    "count": 534,
+    "pct_of_train": 29.98,
+    "buckets": {
+      "contradiction_catch": 116,
+      "memo_active_clean": 113,
+      "memo_anti_poisoning": 109,
+      "zero_query_memo_chat": 115,
+      "zero_query_memo_orch": 81
+    }
+  },
+  "synthetic_counts": {
+    "override": 24,
+    "escalate": 24,
+    "contradiction": 24,
+    "abstention": 24,
+    "trivial": 24
+  },
+  "dropped_v23": {
+    "train": {
+      "bad_xml": 1
+    },
+    "val": {}
+  },
+  "dpo_think_stats": {
+    "n": 250,
+    "chosen_median_tokens": 76.0,
+    "rejected_median_tokens": 76.0,
+    "max_ratio": 1.391
+  },
+  "rft_family_counts": {
+    "delegate_routine": 40,
+    "abstention": 40,
+    "escalate_hard": 40,
+    "contradiction_catch": 40,
+    "override": 40,
+    "trivial_chat": 20,
+    "json_orch": 20
+  },
+  "val_structural_family_counts": {
+    "val_escalate_hard": 8,
+    "val_override": 8,
+    "val_contradiction_catch": 8,
+    "val_abstention": 8,
+    "val_delegate_routine": 8,
+    "val_trivial_chat": 4,
+    "val_json_orch": 4
+  },
+  "role_work_occurrences": {
+    "train": 0,
+    "val": 0,
+    "dpo_seed": 0,
+    "rft_prompts": 0,
+    "val_structural": 0
+  },
+  "role_inference_counts_on_v23_contexts": {
+    "general": 596,
+    "implementation": 103,
+    "design": 436,
+    "test": 42,
+    "review": 43,
+    "research": 17
+  },
+  "disjoint": {
+    "val_vs_train_rft_prompt_6gram_overlap": 0,
+    "scenario_overlap": 0
+  },
+  "contamination": {
+    "frozen_eval_files": [
+      "data\\eval_user_emulation_heldout.jsonl",
+      "data\\eval_immutable_id.jsonl",
+      "data\\eval_immutable_ood.jsonl",
+      "data\\eval_stress_perturb.jsonl",
+      "data\\eval_gauntlet_v1.jsonl",
+      "data\\v20\\eval_memo_deposit.jsonl"
+    ],
+    "six_gram_overlaps": 0,
+    "leak_checker_leaks": 0,
+    "leak_checker_default_files": 5
+  },
+  "outputs": {
+    "train": "data\\v24_t3\\train_v24_sft.jsonl",
+    "val": "data\\v24_t3\\val_v24_sft.jsonl",
+    "dpo_seed": "data\\v24_t3\\train_v24_dpo_seed.jsonl",
+    "rft_prompts": "data\\v24_t3\\rft_prompts_v24.jsonl",
+    "val_structural": "data\\v24_t3\\val_structural_v24.jsonl"
+  }
+}

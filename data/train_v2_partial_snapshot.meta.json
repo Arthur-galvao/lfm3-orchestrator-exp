@@ -1,0 +1,13 @@
+{
+  "created_utc": "2026-12-02T19:15:19.194149+00:00",
+  "source_sha256": "f9b9b2e8dd1d73f4c5577528ea50227682f5f86f8988679f6aa64aab787ee5b2",
+  "journal_sha256": "1fd932dd843c90d6722ce20fb1385fed96552c2c0ba0decdb7cff38a8cc11aac",
+  "snapshot_sha256": "ebd29b63152084506c359f1332c7075cd08557f2926e79a8239c4f06aaa721f6",
+  "journal_attempts": 1385,
+  "accepted_count": 630,
+  "seed_count": 360,
+  "total_count": 990,
+  "incomplete_tail_bytes_discarded": 0,
+  "selection": "complete journal records with accepted=true, plus all seed rows",
+  "limits": "training-family paraphrases; same-model semantic audit; not independent human review"
+}

@@ -1,0 +1,96 @@
+{
+  "seed": 2026120816,
+  "counts": {
+    "train_sft_total": 640,
+    "train_synth": 220,
+    "train_replay_total": 420,
+    "train_replay_v24": 300,
+    "train_replay_rft": 120,
+    "val_total": 130,
+    "val_v24": 110,
+    "val_new": 20,
+    "dpo_total": 360,
+    "dpo_new": 180,
+    "dpo_replay": 180,
+    "synth_by_bucket": {
+      "v25_abstention": 30,
+      "v25_diagnosis": 50,
+      "v25_json_override": 55,
+      "v25_role_precision": 30,
+      "v25_t2_dispatch": 55
+    },
+    "dpo_new_by_bucket": {
+      "v25_dpo_abstention": 20,
+      "v25_dpo_diagnosis": 40,
+      "v25_dpo_json_override": 50,
+      "v25_dpo_role": 20,
+      "v25_dpo_t2_dispatch": 50
+    },
+    "train_by_bucket_top": {
+      "v25_t2_dispatch": 55,
+      "v25_json_override": 55,
+      "v25_diagnosis": 50,
+      "v25_abstention": 30,
+      "v25_role_precision": 30,
+      "replay_rft_escalate_hard": 18,
+      "replay_rft_contradiction_catch": 18,
+      "replay_rft_delegate_routine": 18,
+      "replay_rft_json_orch": 17,
+      "replay_rft_override": 17,
+      "replay_rft_trivial_chat": 17,
+      "replay_rft_abstention": 15
+    }
+  },
+  "role_work_occurrences": {
+    "train": 0,
+    "val": 0,
+    "dpo": 0
+  },
+  "banned_entity_hits_synth": 0,
+  "leak_checker": {
+    "checked_files": [
+      "data\\eval_user_emulation_heldout.jsonl",
+      "data\\eval_immutable_id.jsonl",
+      "data\\eval_immutable_ood.jsonl",
+      "data\\eval_stress_perturb.jsonl",
+      "data\\eval_gauntlet_v1.jsonl",
+      "data\\v20\\eval_memo_deposit.jsonl"
+    ],
+    "leaks": []
+  },
+  "six_gram_guard_files": [
+    "data\\eval_user_emulation_heldout.jsonl",
+    "data\\eval_immutable_id.jsonl",
+    "data\\eval_immutable_ood.jsonl",
+    "data\\eval_stress_perturb.jsonl",
+    "data\\eval_gauntlet_v1.jsonl",
+    "data\\v20\\eval_memo_deposit.jsonl"
+  ],
+  "think_stats_synth_hard": {
+    "n_with_think": 220,
+    "mean_tok": 74.58,
+    "median_tok": 74.0,
+    "min_tok": 49,
+    "max_tok": 97
+  },
+  "think_stats_dpo_chosen": {
+    "n_with_think": 360,
+    "mean_tok": 72.71,
+    "median_tok": 74.0,
+    "min_tok": 36,
+    "max_tok": 105
+  },
+  "think_stats_dpo_rejected": {
+    "n_with_think": 360,
+    "mean_tok": 71.91,
+    "median_tok": 74.0,
+    "min_tok": 35,
+    "max_tok": 98
+  },
+  "dpo_think_max_ratio": 1.444,
+  "outputs": {
+    "train": "data\\v25_t3\\train_v25_sft.jsonl",
+    "val": "data\\v25_t3\\val_v25_sft.jsonl",
+    "dpo": "data\\v25_t3\\train_v25_dpo.jsonl"
+  }
+}

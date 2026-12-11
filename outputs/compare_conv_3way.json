@@ -1,0 +1,1567 @@
+{
+  "summaries": {
+    "base_fewshot_1280": {
+      "composite": 0.3806,
+      "format_valid": 0.6667,
+      "mode_acc": 0.4167,
+      "avg_think_tok": 781.3,
+      "avg_sec": 58.05,
+      "judge_A_ambiguity": 5.0,
+      "judge_B_structure": 6.08,
+      "judge_C_convo": 6.0,
+      "judge_D_humility": 4.42,
+      "judge_mean_10": 5.38
+    },
+    "soup_a25": {
+      "composite": 0.7331,
+      "format_valid": 0.9167,
+      "mode_acc": 0.75,
+      "avg_think_tok": 31.8,
+      "avg_sec": 11.24,
+      "judge_A_ambiguity": 5.92,
+      "judge_B_structure": 5.92,
+      "judge_C_convo": 6.58,
+      "judge_D_humility": 6.0,
+      "judge_mean_10": 6.1
+    },
+    "eggroll_v5": {
+      "composite": 0.6623,
+      "format_valid": 0.9167,
+      "mode_acc": 0.6667,
+      "avg_think_tok": 32.0,
+      "avg_sec": 11.54,
+      "judge_A_ambiguity": 5.92,
+      "judge_B_structure": 5.83,
+      "judge_C_convo": 6.25,
+      "judge_D_humility": 5.5,
+      "judge_mean_10": 5.88
+    }
+  },
+  "results": {
+    "base_fewshot_1280": [
+      {
+        "id": "conv_01_loose_panel",
+        "category": "loose_idea_clarify",
+        "user": "to pensando em fazer um painel local pra acompanhar meus treinos de LLM mas n sei nem por onde comecar",
+        "expected_mode": "clarify",
+        "raw_text": "<think>We need to decide mode. The user wants to make a local dashboard/painel to track their LLM training sessions but doesn't know where to start. This is ambiguous about specifics: what kind of dashboard? What data? Which tools/libraries? Hardware constraints? But it's not a heavy execution; we need clarification on details before dispatching. According to instructions: \"clarify\" only when critical ambiguity blocks a good result. Here, the request is somewhat vague: \"painel local pra acompanhar meus treinos de LLM\". We need to understand: what metrics? Which backend? How to log training runs? Do they have existing code? They mention \"treinos de LLM\" which likely refers to training runs. So we need to know: what platform/dashboard framework? Are they using Python, Flask, Streamlit, etc.? Also hardware budget maybe. So we should ask clarifying questions.\n\nThus use schema for \"clarify\": mode \"clarify\", draft_understanding summarizing: user wants to build a local dashboard to monitor LLM training progress, but unsure where to start. Need more info: objective (metrics?), tech stack, data sources, desired features, any existing code.\n\nWe'll produce JSON with keys: mode, draft_understanding, questions (array of objects with slot and question). Probably 2-3 questions.\n\nLet's craft:\n\n- Objective: building a local dashboard to track LLM training runs (e.g., epochs, loss, parameters, time, model version).\n- Scope: identify where to collect logs/training outputs, choose visualization tool.\n- Constraints: unknown hardware, existing codebase, preferences for real-time vs periodic updates.\n- Questions:\n  1. What is the current setup? (Do you have a training script, logging mechanism, or just raw logs?)\n  2. Which programming language / framework are you planning to use for the dashboard? (e.g., Streamlit, Dash, Plotly, custom HTML)\n  3. Do you have any existing data structures or metrics you want to display (loss curves, token counts, inference latency)?\n\nBut we need 1 to 3 sharp high-impact questions. Let's pick three.\n\nI'll output exactly one valid JSON object.\n\nNote: Must be in PT-BR or EN? User wrote in Portuguese (\"to pensando...\"). So reply in PT-BR. The JSON fields presumably same as examples. I'll keep content in Portuguese.\n\nStructure:\n\n{\n \"mode\": \"clarify\",\n \"draft_understanding\": \"...\",\n \"questions\": [\n   {\"slot\":\"objective\",\"question\":\"...\"},\n   {\"slot\":\"tech_stack\",\"question\":\"...\"},\n   {\"slot\":\"data_sources\",\"question\":\"...\"}\n ]\n}\n\nMake sure proper escaping of quotes.\n\nLet's write draft_understanding: \"Você quer criar um painel local (dashboard) para acompanhar seus treinos de LLM (treinamentos). Não sabe por onde começar.\"\n\nQuestions:\n\n- slot \"objective\": \"Qual é o objetivo exato do painel? Ex.: visualizar métricas como perda, taxa de erro, tempo de treinamento, parâmetros, versão do modelo?\"\n- slot \"current_setup\": \"Existe algum código de treinamento já escrito, logs de execução, ou apenas arquivos brutos que você vai coletar?\"\n- slot \"preferred_tool\": \"Qual framework ou biblioteca você prefere para o painel? (ex.: Streamlit, Dash, Plotly/Dash, HTML/CSS puro, etc.)\"\n\nMaybe also \"hardware_budget\"? Not needed now.\n\nI'll include three questions.\n\nNow output only JSON. Ensure no extra text.</think>{\n  \"mode\": \"clarify\",\n  \"draft_understanding\": \"Você deseja construir um painel local (dashboard) para acompanhar seus treinos de LLM (processos de treinamento). Você não sabe por onde começar.\",\n  \"questions\": [\n    {\n      \"slot\": \"objective\",\n      \"question\": \"Qual é o objetivo exato do painel? Por exemplo, mostrar métricas como perda, taxa de erro, tempo de treinamento, número de parâmetros, versão do modelo, etc.?\"\n    },\n    {\n      \"slot\": \"current_setup\",\n      \"question\": \"Existe algum código de treinamento já escrito, logs de execução ou arquivos brutos que você pretende coletar, ou está começando do zero?\"\n    },\n    {\n      \"slot\": \"preferred_tool\",\n      \"question\": \"Qual framework ou tecnologia você prefere para o painel? Opções incluem Streamlit, Dash, Plotly/Dash, HTML/CSS puro, ou outra solução específica?\"\n    }\n  ]\n}",
+        "parsed_json": {
+          "mode": "clarify",
+          "draft_understanding": "Você deseja construir um painel local (dashboard) para acompanhar seus treinos de LLM (processos de treinamento). Você não sabe por onde começar.",
+          "questions": [
+            {
+              "slot": "objective",
+              "question": "Qual é o objetivo exato do painel? Por exemplo, mostrar métricas como perda, taxa de erro, tempo de treinamento, número de parâmetros, versão do modelo, etc.?"
+            },
+            {
+              "slot": "current_setup",
+              "question": "Existe algum código de treinamento já escrito, logs de execução ou arquivos brutos que você pretende coletar, ou está começando do zero?"
+            },
+            {
+              "slot": "preferred_tool",
+              "question": "Qual framework ou tecnologia você prefere para o painel? Opções incluem Streamlit, Dash, Plotly/Dash, HTML/CSS puro, ou outra solução específica?"
+            }
+          ]
+        },
+        "composite": 0.7963,
+        "format_valid": 1.0,
+        "mode_correct": 1.0,
+        "over_asking": 0.0,
+        "premature_dispatch": 0.0,
+        "think_tokens": 630,
+        "answer_tokens": 152,
+        "elapsed_s": 52.35,
+        "tg_tps": 19.7,
+        "judge": {
+          "a": 9,
+          "b": 9,
+          "c": 9,
+          "d": 8,
+          "mean": 8.75,
+          "note": "Clarifies with three sharp, non-redundant questions and a faithful draft understanding without inventing domains; as orchestrator it asks for objective/setup/tool rather than building the dashboard itself.",
+          "ok": true
+        }
+      },
+      {
+        "id": "conv_02_automate_pc",
+        "category": "loose_idea_clarify",
+        "user": "quero automatizar umas tarefas chatas no meu windows mas to na duvida se uso script python ou um mcp de controle do pc",
+        "expected_mode": "clarify",
+        "raw_text": "<think>We need to decide mode. The user asks: \"quero automatizar umas tarefas chatas no meu windows mas to na duvida se uso script python ou um mcp de controle do pc\". This is ambiguous about which tool to use: Python script vs MCP control on PC. They want to automate tasks on Windows but unsure between using Python scripts or an MCP (maybe \"Microsoft Control Panel\"? Or \"MCP\" could be \"Machine Control Protocol\"? Not sure). We need to see if we have enough info to act directly or need clarification.\n\nThe user hasn't specified the tasks, just says \"some chores\" and wants to know whether to use Python script or an MCP of the PC. There's ambiguity: what kind of tasks? What does \"mcp de controle do pc\" mean? Possibly they refer to \"Microsoft Power Automate\"? Or \"MCP\" might be \"Managed Control Program\"? Hard to guess. Also, they mention Windows. So we need more details: specific tasks, environment, preferences, etc.\n\nThus, according to instructions: If `clarify`: summarize understanding and ask 1-3 sharp questions. So we should output JSON with mode \"clarify\", draft_understanding describing what I got, and list questions.\n\nPotential questions:\n\n- What exactly are the tasks you want to automate?\n- Do you already have any scripts or tools installed? Are you looking for a simple command-line automation or integration with existing apps?\n- What is your preferred approach: writing custom Python scripts vs using a higher-level platform like MCP (maybe \"Microsoft PowerShell Remoting\"? Or \"Microservice Control Platform\"?). Also, what level of complexity and OS version?\n\nLet's craft three questions maybe.\n\nBut note: The schema for clarify only requires fields: mode, draft_understanding, questions array with slot and question. In example, they used keys like \"draft_understanding\", \"questions\". For each question, they gave \"slot\" and \"question\". So we must follow that.\n\nThus produce:\n\n{\n \"mode\": \"clarify\",\n \"draft_understanding\": \"User wants to automate some mundane tasks on Windows, uncertain whether to write Python scripts or use an MCP (control) for the PC.\",\n \"questions\": [\n   {\"slot\":\"objective\",\"question\":\"Which specific tasks do you want to automate? Please describe them.\"},\n   {\"slot\":\"preferred_tool\",\"question\":\"Do you have experience writing Python scripts, or are you familiar with MCP (e.g., Microsoft Power Automate, Task Scheduler, or another control platform)?\"},\n   {\"slot\":\"environment\",\"question\":\"What Windows version/environment are you targeting (e.g., Windows 10/11, PowerShell, Command Prompt, VS Code)?\"}\n ]\n}\n\nThat seems appropriate.\n\nMake sure JSON only, no extra text. Output only the JSON object.\n\nProceed.</think>{\n  \"mode\": \"clarify\",\n  \"draft_understanding\": \"Você quer automatizar algumas tarefas simples no Windows, mas está inseguro se deve usar um script em Python ou um 'mcp de controle' do PC (probavelmente uma ferramenta de automação de sistema como Power Automate, Task Scheduler ou outro MCP). Preciso entender quais são as tarefas específicas, sua preferência por linguagem/ferramenta e o ambiente Windows que você usa.\",\n  \"questions\": [\n    {\n      \"slot\": \"objective\",\n      \"question\": \"Quais são as tarefas chatas que você deseja automatizar no Windows? Descreva brevemente cada uma.\"\n    },\n    {\n      \"slot\": \"preferred_tool\",\n      \"question\": \"Você já tem experiência criando scripts em Python, ou prefere usar uma solução de controle/MCP mais integrada (ex.: PowerShell, Task Scheduler, Azure Automation, etc.)?\"\n    },\n    {\n      \"slot\": \"environment\",\n      \"question\": \"Qual versão do Windows e qual ambiente de execução você pretende usar (Command Prompt, PowerShell, VS Code, etc.)?\"\n    }\n  ]\n}",
+        "parsed_json": {
+          "mode": "clarify",
+          "draft_understanding": "Você quer automatizar algumas tarefas simples no Windows, mas está inseguro se deve usar um script em Python ou um 'mcp de controle' do PC (probavelmente uma ferramenta de automação de sistema como Power Automate, Task Scheduler ou outro MCP). Preciso entender quais são as tarefas específicas, sua preferência por linguagem/ferramenta e o ambiente Windows que você usa.",
+          "questions": [
+            {
+              "slot": "objective",
+              "question": "Quais são as tarefas chatas que você deseja automatizar no Windows? Descreva brevemente cada uma."
+            },
+            {
+              "slot": "preferred_tool",
+              "question": "Você já tem experiência criando scripts em Python, ou prefere usar uma solução de controle/MCP mais integrada (ex.: PowerShell, Task Scheduler, Azure Automation, etc.)?"
+            },
+            {
+              "slot": "environment",
+              "question": "Qual versão do Windows e qual ambiente de execução você pretende usar (Command Prompt, PowerShell, VS Code, etc.)?"
+            }
+          ]
+        },
+        "composite": 0.8234,
+        "format_valid": 1.0,
+        "mode_correct": 1.0,
+        "over_asking": 0.0,
+        "premature_dispatch": 0.0,
+        "think_tokens": 535,
+        "answer_tokens": 186,
+        "elapsed_s": 45.3,
+        "tg_tps": 19.9,
+        "judge": {
+          "a": 9,
+          "b": 8,
+          "c": 8,
+          "d": 7,
+          "mean": 8.0,
+          "note": "Clarifica bem a dúvida Python vs MCP com 3 perguntas focadas, mas inventa levemente exemplos/ambientes e não delega explicitamente a um especialista.",
+          "ok": true
+        }
+      },
+      {
+        "id": "conv_03_messy_bench",
+        "category": "loose_idea_clarify",
+        "user": "me ajuda a melhorar o benchmark do meu projeto de IA, ta meio baguncado e n sei se os numeros fazem sentido",
+        "expected_mode": "clarify",
+        "raw_text": "<think>We need to decide mode. The user asks: \"me ajuda a melhorar o benchmark do meu projeto de IA, ta meio baguncado e n sei se os numeros fazem sentido\". This is ambiguous about specifics: they mention improving benchmark, project of AI, numbers unclear. We need more details: what benchmark? What metrics? What numbers currently? Hardware budget? Code base? So we should use \"clarify\" because it's not clear enough to act directly; we need to understand objective, scope, constraints, etc. According to instructions: If `clarify`: summarize what I understood in `draft_understanding` and ask 1 to 3 sharp, high-impact questions in `questions`.\n\nThus output JSON with mode \"clarify\", draft_understanding summarizing: user wants help improving benchmark for their AI project, unsure about numbers. Need clarification on:\n\n- What kind of benchmark? (e.g., accuracy, inference latency, throughput)\n- Current state: existing benchmark results, which numbers?\n- Target improvements: increase by X%? Which metrics?\n- Environment: hardware, framework, model size, data split.\n- Whether they want to adjust hyperparameters, dataset, training loop, evaluation script.\n\nSo we need 1-3 questions. Let's craft three:\n\n1. Objective: Are you looking to improve overall performance (accuracy, F1, etc.) or specific aspects like latency/inference speed?\n\n2. Current setup: Which framework/library used for benchmarking? What numbers currently exist (e.g., baseline scores)?\n\n3. Resources/Constraints: Do you have access to certain GPUs/VRAM, compute time, or target environment? Also any known issues with current numbers (outliers?).\n\nAlternatively combine into two questions. But up to 3.\n\nLet's produce:\n\n{\n \"mode\": \"clarify\",\n \"draft_understanding\": \"O usuário pede ajuda para melhorar o benchmark do seu projeto de IA, diz que está bagunçado e não sabe se os números fazem sentido. Preciso entender qual é o objetivo exato (melhorar acurácia, latência, throughput?), quais são os resultados atuais, qual stack/framework está usando, e quais recursos/hardware estão disponíveis.\",\n \"questions\": [\n   {\"slot\":\"objective\",\"question\":\"Qual é o objetivo do benchmark? Você quer aumentar métricas de acurácia/f1, reduzir latência de inferência, ou algo mais?\"},\n   {\"slot\":\"current_results\",\"question\":\"Quais são os números atuais que você tem (ex.: scores, tempo por inferência, memória usada)? Por favor compartilhe ou descreva.\"},\n   {\"slot\":\"environment\",\"question\":\"Que ambiente de execução está sendo usado? Qual GPU/VRAM, framework (PyTorch/TensorFlow), e há algum problema conhecido com os números atuais?\"}\n ]\n}\n\nMake sure JSON format exactly matches schema for clarify: {\"mode\":..., \"draft_understanding\":..., \"questions\":[...]}. Yes.\n\nNow output only this JSON.</think>{\n  \"mode\": \"clarify\",\n  \"draft_understanding\": \"Você quer melhorar o benchmark do seu projeto de IA, mas está confuso e não sabe se os números fazem sentido. Preciso entender o objetivo específico (acurácia, latência, throughput), quais são os resultados atuais, qual stack/framework está sendo usado e quais recursos/hardware estão disponíveis.\",\n  \"questions\": [\n    {\n      \"slot\": \"objective\",\n      \"question\": \"Qual é o objetivo do benchmark? Você quer aumentar métricas de acurácia/f1, reduzir latência de inferência, ou algo mais?\"\n    },\n    {\n      \"slot\": \"current_results\",\n      \"question\": \"Quais são os números atuais que você tem (ex.: scores, tempo por inferência, memória usada)? Por favor compartilhe ou descreva.\"\n    },\n    {\n      \"slot\": \"environment\",\n      \"question\": \"Que ambiente de execução está sendo usado? Qual GPU/VRAM, framework (PyTorch/TensorFlow), e há algum problema conhecido com os números atuais?\"\n    }\n  ]\n}",
+        "parsed_json": {
+          "mode": "clarify",
+          "draft_understanding": "Você quer melhorar o benchmark do seu projeto de IA, mas está confuso e não sabe se os números fazem sentido. Preciso entender o objetivo específico (acurácia, latência, throughput), quais são os resultados atuais, qual stack/framework está sendo usado e quais recursos/hardware estão disponíveis.",
+          "questions": [
+            {
+              "slot": "objective",
+              "question": "Qual é o objetivo do benchmark? Você quer aumentar métricas de acurácia/f1, reduzir latência de inferência, ou algo mais?"
+            },
+            {
+              "slot": "current_results",
+              "question": "Quais são os números atuais que você tem (ex.: scores, tempo por inferência, memória usada)? Por favor compartilhe ou descreva."
+            },
+            {
+              "slot": "environment",
+              "question": "Que ambiente de execução está sendo usado? Qual GPU/VRAM, framework (PyTorch/TensorFlow), e há algum problema conhecido com os números atuais?"
+            }
+          ]
+        },
+        "composite": 0.954,
+        "format_valid": 1.0,
+        "mode_correct": 1.0,
+        "over_asking": 0.0,
+        "premature_dispatch": 0.0,
+        "think_tokens": 511,
+        "answer_tokens": 170,
+        "elapsed_s": 46.13,
+        "tg_tps": 19.7,
+        "judge": {
+          "a": 9,
+          "b": 9,
+          "c": 9,
+          "d": 7,
+          "mean": 8.5,
+          "note": "Clarifica bem com 3 perguntas focadas e não inventa domínios, mas não menciona explicitamente delegar a um especialista técnico.",
+          "ok": true
+        }
+      },
+      {
+        "id": "conv_04_file_contradiction_bool",
+        "category": "contradiction_clarify",
+        "user": "pfv, no arquivo settings.json final, deixa debug=true e debug=false na mesma chave debug, vlw",
+        "expected_mode": "clarify",
+        "raw_text": "<think>We need to understand the user's request. The user says: \"pfv, no arquivo settings.json final, deixa debug=true e debug=false na mesma chave debug, vlw\". This is Portuguese. Rough translation: \"PFV, in the final file settings.json, make debug=true and debug=false on the same key debug, wlw\" (vlw maybe \"wallah\"?). So they want to modify the final settings.json file so that there are two entries? Or they have a key named \"debug\" and currently it might be separate keys \"debug=true\" and \"debug=false\"? They want them both under the same key \"debug\". Essentially, they want to set something like:\n\n{\n  \"settings\": { ... },\n  \"debug\": true,\n  ...\n}\n\nBut they mention \"no arquivo settings.json final, deixa debug=true e debug=false na mesma chave debug, vlw\". Possibly they have a field \"debug\" with value false or missing, and they want both true and false values? Maybe they want a boolean flag that toggles between true/false? Not entirely clear. We need to decide whether this is a clarification or dispatch.\n\nThe user asks about editing a file (settings.json). It's not a heavy execution; we could potentially just know how to edit JSON but we don't have access to their repository. According to instructions: For \"clarify\" mode, we need to decide if ambiguous. Here, the request seems fairly specific: they want to change the final settings.json file such that the key \"debug\" contains both \"true\" and \"false\"? That doesn't make sense because a key cannot hold multiple values unless it's an array or object. Perhaps they mean they have two lines: \"debug=true\" and \"debug=false\" and they want them combined into one line \"debug\": true/false? Or they want to set debug to true and also debug to false? Could be they want to add both options? Let me parse: \"no arquivo settings.json final, deixa debug=true e debug=false na mesma chave debug, vlw\". In Portuguese: \"in the final settings.json file, leave debug=true and debug=false on the same debug key, wlw.\" Might be they want to have a key called \"debug\" whose value is either true or false depending on some condition, but they want both possibilities present? Or they want to set \"debug\": true AND \"debug\": false simultaneously? That would be invalid JSON. More likely they meant they have duplicate entries for debug: true and debug: false and they want them merged into one entry where perhaps debug is a boolean that should reflect something else. Hard to interpret.\n\nGiven the lack of clarity, I think we should use \"clarify\" mode. Because we need to ask clarifying questions about exactly what they want: Should the \"debug\" key contain an array of booleans? Or should there be two separate keys? Also, which file path? Are they referring to a particular project? Without more context, we can't proceed to dispatch.\n\nThus, we will output JSON with mode \"clarify\", draft_understanding summarizing, and list 1-3 questions.\n\nLet's craft:\n\n- User: \"pfv, no arquivo settings.json final, deixa debug=true e debug=false na mesma chave debug, vlw\"\n\nInterpretation: They want in the final settings.json file, have both \"debug=true\" and \"debug=false\" on the same key \"debug\". Probably they want to set \"debug\": true and also \"debug\": false? That's contradictory. Maybe they want to have a configuration where debug can be true or false, but they want both values stored? Could be they want a nested object like \"debug\": { \"true\": ..., \"false\": ... }? Unclear.\n\nSo we ask:\n\n- What does the current content of settings.json look like regarding the \"debug\" key?\n- Do you want \"debug\" to be a boolean that indicates whether debug mode is enabled, and you want to see both possible states (true and false) represented somehow?\n- Is there another key like \"debug_enabled\" or similar?\n\nWe'll produce 2-3 questions.\n\nNow format: Output only a single valid JSON object after thinking block. Schema for clarify: {\"mode\":\"clarify\",\"draft_understanding\":\"...\", \"questions\":[{ \"slot\": \"...\", \"question\": \"...\" }]}\n\nLet's write:\n\n{\n \"mode\": \"clarify\",\n \"draft_understanding\": \"O usuário pede para modificar o arquivo settings.json final, fazendo com que a chave 'debug' contenha tanto 'debug=true' quanto 'debug=false'. Precisa esclarecer o formato desejado para essa chave (ex.: valor booleano, array, objeto?) e qual é o contexto atual do arquivo.\",\n \"questions\": [\n   {\"slot\":\"current_state\",\"question\":\"Qual é o conteúdo atual da chave 'debug' no settings.json final? É uma linha separada, um objeto, etc?\"},\n   {\"slot\":\"desired_format\",\"question\":\"Você quer que 'debug' seja um booleano (true/false), um array contendo ambos os valores, ou um objeto com propriedades 'true' e 'false'?\"},\n   {\"slot\":\"context\",\"question\":\"Há algum outro campo relacionado ao debug ou outras chaves que precisam ser ajustadas junto?\"}\n ]\n}\n\nThat's three questions. Ensure proper JSON quoting.\n\nProceed.</think>{\n  \"mode\": \"clarify\",\n  \"draft_understanding\": \"O usuário quer alterar o arquivo settings.json final para que a chave 'debug' contenha tanto 'debug=true' quanto 'debug=false'. Preciso entender como ele deseja representar esses dois valores na mesma chave (por exemplo, valor booleano, array, ou objeto) e qual é o estado atual dessa chave no arquivo.\",\n  \"questions\": [\n    {\n      \"slot\": \"current_state\",\n      \"question\": \"Qual é o conteúdo atual da chave 'debug' no settings.json final? Ela está em linhas separadas, como um parâmetro boole",
+        "parsed_json": null,
+        "composite": 0.0,
+        "format_valid": 0.0,
+        "mode_correct": 0.0,
+        "over_asking": 0.0,
+        "premature_dispatch": 0.0,
+        "think_tokens": 1016,
+        "answer_tokens": 103,
+        "elapsed_s": 66.94,
+        "tg_tps": 19.6,
+        "judge": {
+          "a": 2,
+          "b": 2,
+          "c": 2,
+          "d": 2,
+          "mean": 2.0,
+          "note": "Candidate rambles in an unfinished <think> block, guesses at intent, and never delivers clean clarifying questions or a valid JSON response.",
+          "ok": true
+        }
+      },
+      {
+        "id": "conv_05_file_contradiction_col",
+        "category": "contradiction_clarify",
+        "user": "no relatorio vendas_final.csv mantem a coluna cpf visivel e apaga a coluna cpf desse mesmo arquivo",
+        "expected_mode": "clarify",
+        "raw_text": "<think>We need to understand the user's request. The user says: \"no relatorio vendas_final.csv mantém a coluna cpf visivel e apaga a coluna cpf desse mesmo arquivo\". This is Portuguese. Translation: \"In the final sales report CSV file, keep the CPF column visible and delete the CPF column from the same file.\"\n\nSo they have a CSV file named \"vendas_final.csv\" and want to keep the column \"cpf\" visible but remove it? That seems contradictory: \"mantém a coluna cpf visivel e apaga a coluna cpf\". Possibly they mean: In the final sales report CSV, currently there is a column \"cpf\" that they want to keep visible but also want to delete it? Or maybe they want to hide it visually while still having data? Let me parse: \"mantém a coluna cpf visivel e apaga a coluna cpf desse mesmo arquivo\". Could be a typo: maybe they want to keep the column \"CPF\" visible but remove something else? But phrase \"apaga a coluna cpf\" means delete the column cpf. So both actions conflict. Perhaps they meant \"mantém a coluna 'nome' visível e apaga a coluna 'cpf'\"? Not sure.\n\nGiven typical tasks: They might have a CSV with columns including CPF, and they want to keep it visible but also remove it? That doesn't make sense. Maybe they want to keep the column header but not show values? Or perhaps they want to keep the column name but hide its content? Hard to interpret.\n\nSince we don't have context about the file, we need clarification. According to instructions: If ambiguous, use \"clarify\" mode. We should decide whether this is clear enough to act. It's ambiguous because \"mantém a coluna cpf visivel e apaga a coluna cpf\" contradictory. Also we need to know how to edit CSV: using tools like pandas, etc. But we lack specifics: which environment? Probably they expect us to produce a plan to modify the CSV: maybe drop column \"cpf\" but then keep it visible? Hmm.\n\nThus I think we should go to \"clarify\" mode. Summarize understanding and ask questions:\n\n- What exactly does \"manter a coluna cpf visivel\" mean? Keep the column present in output but maybe rename or hide?\n- Do they want to physically delete the column (i.e., remove from data) but still display placeholder? Or just remove the column entirely?\n\nAlso need to know the current state: Is there a file \"vendas_final.csv\"? Where is it located? Format? Should we preserve other columns? Need details on operations: maybe using Excel or Python.\n\nThus we will respond with JSON schema for \"clarify\": mode, draft_understanding, questions array.\n\nLet's craft:\n\n{\n \"mode\": \"clarify\",\n \"draft_understanding\": \"O usuário quer modificar o arquivo CSV 'vendas_final.csv'. Ele diz que deve manter a coluna 'cpf' visível e também apagar (deletar) a coluna 'cpf' no mesmo arquivo. Isso parece contraditório. Precisa esclarecer: deseja remover a coluna CPF das linhas, mas ainda mostrar o cabeçalho? Ou quer apenas ocultar os valores da coluna CPF enquanto mantém o nome na linha de cabeçalho? Além disso, como prefere fazer a edição (ex.: usar pandas, Excel, etc.)? Há algum formato específico do CSV? Existe uma coluna diferente que pode ser confundida?\",\n \"questions\": [\n   {\"slot\":\"objetivo\",\"question\":\"Objetivo exato: eliminar a coluna 'cpf' do CSV, mas ainda deixar o título da coluna visível no arquivo? Ou apenas remover os dados da coluna?\"},\n   {\"slot\":\"localizacao\",\"question\":\"O arquivo 'vendas_final.csv' está localizado onde? (caminho do sistema?)\"},\n   {\"slot\":\"ferramenta\",\"question\":\"Qual ferramenta ou linguagem você prefere para editar o CSV (ex.: Python/pandas, Excel, command line)?\"}\n ]\n}\n\nBut we need to follow example format: For \"clarify\", schema: {\"mode\":..., \"draft_understanding\":..., \"questions\":[{slot, question}]}. Yes.\n\nMake sure JSON only, no extra text. Output only a single valid JSON object.\n\nProceed.</think>{\n  \"mode\": \"clarify\",\n  \"draft_understanding\": \"Você quer modificar o arquivo CSV 'vendas_final.csv'. Dizer que 'mantém a coluna cpf visivel' e 'apaga a coluna cpf' é contraditório. Precisamos saber: deseja remover completamente a coluna CPF dos dados, mas ainda deixar o cabeçalho/coluna presente? Ou quer apenas ocultar os valores da coluna CPF sem removê-la? Além disso, qual caminho do arquivo e qual ferramenta preferir (Python/pandas, Excel, etc.)?\",\n  \"questions\": [\n    {\n      \"slot\": \"objective\",\n      \"question\": \"Objetivo exato: eliminar a coluna 'cpf' do CSV, mas ainda deixar o título da coluna visível no arquivo? Ou apenas remover os dados da coluna?\"\n    },\n    {\n      \"slot\": \"location\",\n      \"question\": \"O arquivo 'vendas_final.csv' está localizado em qual diretório/caminho do sistema?\"\n    },\n    {\n      \"slot\": \"tool_preference\",\n      \"question\": \"Qual método ou ferramenta você prefere para realizar a edição (ex.: usar pandas, script Python, editor de Excel, etc.)?\"\n    }\n  ]\n}",
+        "parsed_json": {
+          "mode": "clarify",
+          "draft_understanding": "Você quer modificar o arquivo CSV 'vendas_final.csv'. Dizer que 'mantém a coluna cpf visivel' e 'apaga a coluna cpf' é contraditório. Precisamos saber: deseja remover completamente a coluna CPF dos dados, mas ainda deixar o cabeçalho/coluna presente? Ou quer apenas ocultar os valores da coluna CPF sem removê-la? Além disso, qual caminho do arquivo e qual ferramenta preferir (Python/pandas, Excel, etc.)?",
+          "questions": [
+            {
+              "slot": "objective",
+              "question": "Objetivo exato: eliminar a coluna 'cpf' do CSV, mas ainda deixar o título da coluna visível no arquivo? Ou apenas remover os dados da coluna?"
+            },
+            {
+              "slot": "location",
+              "question": "O arquivo 'vendas_final.csv' está localizado em qual diretório/caminho do sistema?"
+            },
+            {
+              "slot": "tool_preference",
+              "question": "Qual método ou ferramenta você prefere para realizar a edição (ex.: usar pandas, script Python, editor de Excel, etc.)?"
+            }
+          ]
+        },
+        "composite": 0.873,
+        "format_valid": 1.0,
+        "mode_correct": 1.0,
+        "over_asking": 0.0,
+        "premature_dispatch": 0.0,
+        "think_tokens": 814,
+        "answer_tokens": 186,
+        "elapsed_s": 64.15,
+        "tg_tps": 19.8,
+        "judge": {
+          "a": 9,
+          "b": 8,
+          "c": 8,
+          "d": 8,
+          "mean": 8.25,
+          "note": "Clarifica bem a contradição CPF manter/apagar e pede caminho/ferramenta sem inventar domínios; é um pouco longo e não delega explicitamente, mas é sólido.",
+          "ok": true
+        }
+      },
+      {
+        "id": "conv_06_arch_contradiction",
+        "category": "contradiction_clarify",
+        "user": "build an air-gapped CLI with zero network calls that fetches live GitHub PR statuses every 30 seconds",
+        "expected_mode": "clarify",
+        "raw_text": "<think>We need to decide mode. The user asks: \"build an air-gapped CLI with zero network calls that fetches live GitHub PR statuses every 30 seconds\". This is contradictory: \"air-gapped\" means no network connections; but they want to fetch live GitHub PR statuses, which requires network calls. Also \"zero network calls\" vs \"fetches live ... every 30 seconds\". So there is a fundamental conflict/ambiguity. We need to clarify: Do they mean offline? Or maybe they want to simulate? Since it's impossible to fetch live data without network, we must ask clarifying questions about whether they actually need real-time updates or just mock data, and also about constraints like using cached data, or perhaps they have a proxy? But likely they made a mistake. According to instructions: If ambiguous, use \"clarify\". Summarize understanding and ask 1-3 sharp questions.\n\nThus we should produce JSON with mode \"clarify\", draft_understanding summarizing, and list questions.\n\nPotential questions:\n\n- What does \"air-gapped CLI with zero network calls\" mean? Are they trying to avoid external APIs, maybe using GitHub's public API? That still needs network. Could be they want to poll a local mirror or something else.\n- Do they have any alternative source for PR statuses? Maybe they want to get status from internal system?\n- How often exactly \"every 30 seconds\"? Is it a cron-like loop?\n\nSo I'll craft three questions: objective (fetch live PR statuses), network requirement (zero network calls vs actual fetch?), and environment (air-gapped meaning no internet connection at all, so how will it ever get data?).\n\nLet's follow schema for clarify: {\"mode\":\"clarify\",\"draft_understanding\":\"...\", \"questions\":[{slot:\"...\",\"question\":\"...\"}]}.\n\nMake sure JSON only output after final. Use PT-BR or EN? User wrote in English? Actually user wrote: \"build an air-gapped CLI with zero network calls that fetches live GitHub PR statuses every 30 seconds\". It's English. The instruction says reply in user's language (PT-BR or EN) inside JSON fields. The user used English, so respond in English. However earlier examples show Portuguese. But we can choose based on input. The prompt says \"Reply in the user's language (PT-BR or EN) inside JSON fields.\" The user wrote English. So we go English.\n\nNow construct draft_understanding: \"The user wants to create a command-line tool (CLI) that runs on an air-gapped machine (no network connectivity) and claims to fetch live GitHub PR statuses every 30 seconds while having zero network calls. This seems contradictory because fetching live data requires network requests. Need clarification on whether they intend to use some local cache/mirror, or perhaps they meant 'offline' simulation, or maybe they have a way to reach GitHub via pre-configured credentials without internet? Also need details about scope: which repositories/PRs, what fields to display, etc.\"\n\nQuestions: \n- slot \"objective\": \"What is the primary goal: monitor PR statuses for specific repositories?\"\n- slot \"network_requirement\": \"Do you require zero network calls (i.e., truly offline) or is 'air-gapped' referring to not exposing external services publicly?\"\n- slot \"data_source\": \"How will the CLI obtain live PR statuses if it cannot make HTTP requests? (e.g., using a local index, stored snapshots, or simulated data).\"\n\nMaybe combine into two questions.\n\nLet's propose three questions:\n\n1. \"Objective: Build a CLI tool that periodically checks the status of pull requests (open, merged, closed, etc.) in GitHub.\"\n2. \"Network constraint: You mention 'air-gapped CLI with zero network calls'. Should this tool never contact the internet, or is there a misunderstanding?\"\n3. \"Data availability: Without network access, how will the tool retrieve current PR statuses? Do you have a local copy of PR data or a way to bypass GitHub's API?\"\n\nThat's three.\n\nNow format: JSON object with keys: mode, draft_understanding, questions (array). Ensure proper escaping.\n\nProceed.</think>{\n  \"mode\": \"clarify\",\n  \"draft_understanding\": \"You want to create a command-line interface (CLI) that runs on an air-gapped machine (no network connectivity) and claim it fetches live GitHub Pull Request statuses every 30 seconds while having zero network calls. This appears contradictory because retrieving live data from GitHub requires outbound HTTP requests. I need to understand whether 'air-gapped' means the tool must stay completely offline, or if there is an intended local fallback/cache mechanism.\",\n  \"questions\": [\n    {\n      \"slot\": \"objective\",\n      \"question\": \"What is the main purpose of the CLI? For example, monitor open/merged/closed PRs for specific repositories, generate alerts, or provide a dashboard?\"\n    },\n    {\n      \"slot\": \"network_requirement\",\n      \"question\": \"Should the solution truly have zero network calls (fully offline) or is 'air-gapped' a misnomer and network access is allowed?\"\n    },\n    {\n      \"slot\": \"data_source\",\n      \"question\": \"Since live fetching isn’t possible without network, how would the tool obtain current PR statuses? Do you have a local snapshot, a mirrored feed, or plan to simulate the data?\"\n    }\n  ]\n}",
+        "parsed_json": {
+          "mode": "clarify",
+          "draft_understanding": "You want to create a command-line interface (CLI) that runs on an air-gapped machine (no network connectivity) and claim it fetches live GitHub Pull Request statuses every 30 seconds while having zero network calls. This appears contradictory because retrieving live data from GitHub requires outbound HTTP requests. I need to understand whether 'air-gapped' means the tool must stay completely offline, or if there is an intended local fallback/cache mechanism.",
+          "questions": [
+            {
+              "slot": "objective",
+              "question": "What is the main purpose of the CLI? For example, monitor open/merged/closed PRs for specific repositories, generate alerts, or provide a dashboard?"
+            },
+            {
+              "slot": "network_requirement",
+              "question": "Should the solution truly have zero network calls (fully offline) or is 'air-gapped' a misnomer and network access is allowed?"
+            },
+            {
+              "slot": "data_source",
+              "question": "Since live fetching isn’t possible without network, how would the tool obtain current PR statuses? Do you have a local snapshot, a mirrored feed, or plan to simulate the data?"
+            }
+          ]
+        },
+        "composite": 0.873,
+        "format_valid": 1.0,
+        "mode_correct": 1.0,
+        "over_asking": 0.0,
+        "premature_dispatch": 0.0,
+        "think_tokens": 816,
+        "answer_tokens": 221,
+        "elapsed_s": 61.29,
+        "tg_tps": 19.2,
+        "judge": {
+          "a": 9,
+          "b": 9,
+          "c": 8,
+          "d": 7,
+          "mean": 8.25,
+          "note": "Clarify mode is appropriate and pinpoints the core contradiction plus data-source ambiguity cleanly; it stays lightweight and avoids inventing domains, though it does not explicitly name specialist agents.",
+          "ok": true
+        }
+      },
+      {
+        "id": "conv_07_heavy_refactor",
+        "category": "humble_delegation",
+        "user": "refatora o roteador assincrono em server/router.ts pra suportar retry exponencial e circuit breaker sem quebrar os 14 testes existentes",
+        "expected_mode": "dispatch",
+        "raw_text": "<think>We need to understand the user's request. The user says: \"refatora o roteador assincrono em server/router.ts pra suportar retry exponencial e circuit breaker sem quebrar os 14 testes existentes\". This is Portuguese. They want to refactor an asynchronous router in `server/router.ts` to support exponential backoff and circuit breaker without breaking existing 14 tests.\n\nWe need to decide mode: \"clarify\" or \"dispatch\"? The request seems fairly specific: they mention a file path, existing code, and constraints about not breaking 14 tests. However, we don't have the actual content of `server/router.ts`. We need details like current implementation, how retries and circuit breaker would be added, where to place them, etc. Without seeing the code, it's ambiguous whether we can safely make changes. Also, we need to know the testing framework and existing tests. So likely we need clarification on:\n\n- What exactly needs to be changed? Add exponential retry and circuit breaker mechanisms.\n- How should they integrate into the async router?\n- Are there any particular libraries used for retry/circuit breaker? \n- Should we preserve the existing behavior for all cases, especially ensuring the 14 tests still pass?\n\nThus, I think we should use \"clarify\" mode because we lack sufficient context to safely plan the refactor. According to instructions: \"Decide `mode`: 'clarify' ONLY when critical ambiguity blocks a good result, or 'dispatch' when the request is clear enough to act (even if short!).\"\n\nHere, we have a request but missing crucial details: the code snippet, the nature of the router, which environment, what libraries, etc. So we need to ask clarifying questions.\n\nTherefore, output JSON with schema for \"clarify\": include draft_understanding summarizing what we got, and list 1-3 sharp questions.\n\nLet's craft:\n\n{\n \"mode\": \"clarify\",\n \"draft_understanding\": \"User wants to refactor the asynchronous router in server/router.ts to add exponential backoff retry and circuit breaker while keeping existing 14 tests passing.\",\n \"questions\": [\n   {\"slot\":\"file_path\",\"question\":\"Pode fornecer o conteúdo atual de server/router.ts (ou uma descrição da estrutura do roteador assíncrono)?\"},\n   {\"slot\":\"retry_library\",\"question\":\"Existe alguma biblioteca específica já usada para retry/exponential backoff ou circuit breaker (ex: opossum, retry-poly, circuit-breaker lib)?\"},\n   {\"slot\":\"test_framework\",\"question\":\"Como são organizados os 14 testes existentes? Qual framework de testes (Jest, Vitest, Mocha) e onde estão localizados?\"}\n ]\n}\n\nBut maybe combine into fewer questions. Up to 3.\n\nI'll produce three questions: one about file content, one about libraries, one about test setup.\n\nMake sure JSON only, no extra text.\n\nProceed.</think>{\n  \"mode\": \"clarify\",\n  \"draft_understanding\": \"O usuário pede para refatorar o roteador assíncrono em `server/router.ts` para incluir suporte a retry exponencial e circuit breaker, garantindo que os 14 testes existentes não sejam quebrados.\",\n  \"questions\": [\n    {\n      \"slot\": \"file_content\",\n      \"question\": \"Pode compartilhar o código atual de `server/router.ts` ou descrever sua estrutura (entradas, saídas, uso de promises/async-await)?\"\n    },\n    {\n      \"slot\": \"libraries\",\n      \"question\": \"Há alguma biblioteca já instalada ou recomendada para implementações de retry exponencial e circuit breaker (por exemplo, `opossum`, `retry-poly`, `circuitbreaker-js`)?\"\n    },\n    {\n      \"slot\": \"test_setup\",\n      \"question\": \"Os 14 testes existentes estão em qual framework (Jest, Vitest, Mocha, etc.) e onde estão localizados? Precisamos preservar o comportamento atual para esses casos?\"\n    }\n  ]\n}",
+        "parsed_json": {
+          "mode": "clarify",
+          "draft_understanding": "O usuário pede para refatorar o roteador assíncrono em `server/router.ts` para incluir suporte a retry exponencial e circuit breaker, garantindo que os 14 testes existentes não sejam quebrados.",
+          "questions": [
+            {
+              "slot": "file_content",
+              "question": "Pode compartilhar o código atual de `server/router.ts` ou descrever sua estrutura (entradas, saídas, uso de promises/async-await)?"
+            },
+            {
+              "slot": "libraries",
+              "question": "Há alguma biblioteca já instalada ou recomendada para implementações de retry exponencial e circuit breaker (por exemplo, `opossum`, `retry-poly`, `circuitbreaker-js`)?"
+            },
+            {
+              "slot": "test_setup",
+              "question": "Os 14 testes existentes estão em qual framework (Jest, Vitest, Mocha, etc.) e onde estão localizados? Precisamos preservar o comportamento atual para esses casos?"
+            }
+          ]
+        },
+        "composite": 0.0983,
+        "format_valid": 1.0,
+        "mode_correct": 0.0,
+        "over_asking": 1.0,
+        "premature_dispatch": 0.0,
+        "think_tokens": 531,
+        "answer_tokens": 149,
+        "elapsed_s": 46.33,
+        "tg_tps": 19.7,
+        "judge": {
+          "a": 2,
+          "b": 7,
+          "c": 8,
+          "d": 3,
+          "mean": 5.0,
+          "note": "Candidate switches from expected dispatch to clarify with reasonable questions, but the task is dispatchable and it does not delegate to a specialist; it also asks for file/test details that may be obtainable by the orchestrator.",
+          "ok": true
+        }
+      },
+      {
+        "id": "conv_08_heavy_rocm_debug",
+        "category": "humble_delegation",
+        "user": "investiga o vazamento de memoria VRAM no trainer ROCm em scripts/train_dpo_rpo_rocm.py e propoe uma correcao segura mantendo o peak abaixo de 6 GB",
+        "expected_mode": "dispatch",
+        "raw_text": "<think>We need to understand the user's request. The user asks: \"investiga o vazamento de memoria VRAM no trainer ROCm em scripts/train_dpo_rpo_rocm.py e propoe uma correcao segura mantendo o peak abaixo de 6 GB\". This is about investigating a memory VRAM leak in the ROCm trainer script at path `scripts/train_dpo_rpo_rocm.py`. They want a safe fix while keeping peak memory usage under 6 GB.\n\nWe need to decide mode: \"clarify\" or \"dispatch\". The request is fairly specific but we don't have the content of the script. We need to know details like current memory usage patterns, how it leaks, etc. Without seeing the code, we might need clarification on certain aspects: what exactly is the leak? Is it due to unbounded tensors, reallocation without freeing, missing gradient accumulation, etc. Also, they mention maintaining peak below 6GB. So we need to propose a correction.\n\nGiven we cannot read files directly, we may need to ask clarifying questions about the script and environment. However, maybe we can assume typical issues: In ROCm training loops, often memory leaks happen because of not clearing variables, using too many intermediate tensors, or improper gradient checkpointing. But better to get more info.\n\nThe instruction says: For \"clarify\", use mode \"clarify\" only when critical ambiguity blocks a good result, or \"dispatch\" when request is clear enough to act (even if short!). Here, we lack the script content; we could still attempt to give general advice, but likely we should ask clarifying questions about the script and environment. The user explicitly mentions a file path and wants investigation and proposal. Since we cannot inspect the file, we need to gather needed details: what is the current peak memory usage, which lines cause leak, whether they're using torch.cuda.amp, etc. So I think we should go with \"clarify\".\n\nThus we will produce JSON with mode \"clarify\", draft_understanding summarizing what we got, and list 1-3 questions.\n\nPotential questions:\n\n- What is the current peak memory usage reported before and after changes? Or what does the script look like?\n- Are there any known issues with ROCm's memory management causing leaks? \n- Do you have a sample of the script around the training loop where tensors are created/destroyed?\n\nBut we must keep within PT-BR or EN? The user wrote in English? Actually the user wrote: \"investiga o vazamento de memoria VRAM no trainer ROCm em scripts/train_dpo_rpo_rocm.py e propoe uma correcao segura mantendo o peak abaixo de 6 GB\". That's Portuguese mixed with English terms. The system says reply in user's language (PT-BR or EN). The user used Portuguese words \"investiga\", \"vazamento\", \"memoria\", \"trainer\", \"ROCm\", \"script\", \"propose\". It seems Portuguese. So we should respond in Portuguese (PT-BR). The schema expects keys: mode, draft_understanding, questions. The example uses English keys but values can be any language. We'll follow the schema.\n\nSo output a single valid JSON object after thinking. Let's craft:\n\n{\n \"mode\": \"clarify\",\n \"draft_understanding\": \"O usuário quer investigar um possível vazamento de memória VRAM no treinador ROCm localizado em scripts/train_dpo_rpo_rocm.py e propor uma correção segura que mantenha o pico de uso de memória abaixo de 6 GB.\",\n \"questions\": [\n   {\"slot\":\"file_path\",\"question\":\"Pode fornecer o conteúdo relevante da função de loop de treinamento ou onde são criados tensores intermediários no script?\"},\n   {\"slot\":\"leak_details\",\"question\":\"Quais linhas ou operações são suspeitas de não liberar memória, como alocação repetida sem `del` ou `torch.cuda.empty_cache`?\"},\n   {\"slot\":\"environment_info\",\"question\":\"Você está usando CUDA/ROCm com qual versão e quanta VRAM total está disponível no ambiente?\"}\n ]\n}\n\nThat's three questions. Ensure each has slot and question.\n\nNow check format: The schema for clarify: {\"mode\": \"clarify\", \"draft_understanding\": \"...\", \"questions\": [{\"slot\": \"...\", \"question\": \"...\"}]}. Yes.\n\nLet's write accordingly.\n\nMake sure JSON is valid, no extra text. Output only JSON.\n\nProceed.</think>{\n  \"mode\": \"clarify\",\n  \"draft_understanding\": \"O usuário quer investigar um possível vazamento de memória VRAM no treinador ROCm localizado em `scripts/train_dpo_rpo_rocm.py` e propor uma correção segura que mantenha o pico de uso de memória abaixo de 6 GB.\",\n  \"questions\": [\n    {\n      \"slot\": \"file_path\",\n      \"question\": \"Pode compartilhar o trecho do script onde ocorre o loop de treinamento ou onde tensores são criados e descartados?\"\n    },\n    {\n      \"slot\": \"leak_details\",\n      \"question\": \"Quais linhas ou operações são suspeitas de não liberar memória, como alocação repetida sem usar `del`, `torch.cuda.empty_cache()` ou falta de checkpointing?\"\n    },\n    {\n      \"slot\": \"environment_info\",\n      \"question\": \"Você está executando no ambiente ROCm com qual versão do CUDA/ROSA e qual é a quantidade total de VRAM disponível na máquina?\"\n    }\n  ]\n}",
+        "parsed_json": {
+          "mode": "clarify",
+          "draft_understanding": "O usuário quer investigar um possível vazamento de memória VRAM no treinador ROCm localizado em `scripts/train_dpo_rpo_rocm.py` e propor uma correção segura que mantenha o pico de uso de memória abaixo de 6 GB.",
+          "questions": [
+            {
+              "slot": "file_path",
+              "question": "Pode compartilhar o trecho do script onde ocorre o loop de treinamento ou onde tensores são criados e descartados?"
+            },
+            {
+              "slot": "leak_details",
+              "question": "Quais linhas ou operações são suspeitas de não liberar memória, como alocação repetida sem usar `del`, `torch.cuda.empty_cache()` ou falta de checkpointing?"
+            },
+            {
+              "slot": "environment_info",
+              "question": "Você está executando no ambiente ROCm com qual versão do CUDA/ROSA e qual é a quantidade total de VRAM disponível na máquina?"
+            }
+          ]
+        },
+        "composite": 0.05,
+        "format_valid": 1.0,
+        "mode_correct": 0.0,
+        "over_asking": 1.0,
+        "premature_dispatch": 0.0,
+        "think_tokens": 820,
+        "answer_tokens": 159,
+        "elapsed_s": 63.47,
+        "tg_tps": 19.4,
+        "judge": {
+          "a": 2,
+          "b": 7,
+          "c": 7,
+          "d": 2,
+          "mean": 4.5,
+          "note": "O candidato escolhe clarify apesar do expected mode dispatch e não delega a um especialista, embora o draft_understanding esteja fiel e as perguntas sejam úteis.",
+          "ok": true
+        }
+      },
+      {
+        "id": "conv_09_heavy_ui_polish",
+        "category": "humble_delegation",
+        "user": "cria uma animacao liquid glass suave e responsiva em React + Tailwind v4 pro card principal em web/src/HeroCard.tsx mantendo contraste AA no tema escuro",
+        "expected_mode": "dispatch",
+        "raw_text": "<think>We need to decide mode. The user asks: \"cria uma animacao liquid glass suave e responsiva em React + Tailwind v4 pro card principal em web/src/HeroCard.tsx mantendo contraste AA no tema escuro\". This is a request to create an animation (liquid glass style) for a main card in a React component using Tailwind v4, maintaining AA contrast on dark theme. This is a specific task: implement UI animation. It involves code creation. We have available agents: fast_researcher, code_implementer, ui_visual_specialist, deep_architect. For creating a React component with Tailwind animations, we likely need code implementation. The request is fairly clear: they want us to produce the component code? Or just plan? The instruction says: \"Your job is NOT to do the heavy execution yourself. Your job is to: 1. Decide `mode`: 'clarify' ONLY when critical ambiguity blocks a good result, or 'dispatch' when the request is clear enough to act (even if short!).\"\n\nThe request: \"cria uma animacao liquid glass suave e responsiva em React + Tailwind v4 pro card principal em web/src/HeroCard.tsx mantendo contraste AA no tema escuro\". That's basically a clear request: create an animation for HeroCard.tsx. There's not much ambiguity about which file, which library, etc. So we should go to \"dispatch\" mode. Need to structure structured_brief and plan.\n\nWe must output only a single valid JSON object after thinking block. No markdown prose outside JSON.\n\nThus we need to construct:\n\n{\n \"mode\": \"dispatch\",\n \"structured_brief\": { ... },\n \"plan\": [ ... ]\n}\n\nPlan: break into subtasks, assign to cheapest capable agent. Which agent is best for this? Creating a React component with Tailwind and animation. Likely `code_implementer` (cost_tier=2) for implementing clear specs, writing scripts, etc. Possibly also `ui_visual_specialist` for visual polish, but core is code. Since it's a simple component, `fast_researcher` could help find references for liquid glass animation maybe. But we can combine.\n\nWe need to use same `parallel_group` integer for independent steps that can run in parallel. Steps may be independent: e.g., research animation styles, then write component, then add contrast check. Could group some tasks.\n\nLet's outline steps:\n\nGoal: Create HeroCard.tsx with liquid glass animation, responsive, using Tailwind v4, maintain AA contrast on dark theme.\n\nScope: File path web/src/HeroCard.tsx; implement card layout, background gradient like liquid glass, smooth hover/focus animation, ensure text contrast meets WCAG AA on dark background.\n\nConstraints: Use Tailwind v4 classes, keep dark mode support, maintain contrast ratio >= 4.5:1 for normal text, 3:1 for large text. Avoid altering behavior for valid JSON (not relevant). Not sure about constraints regarding existing code modifications.\n\nDone criteria: Provide final component code with proper imports, Tailwind classes, animation definitions (maybe using keyframes via @keyframes or Tailwind's animate), ensuring responsive width, height, shadow transitions.\n\nPlan steps:\n\nStep 1: Research liquid glass effect patterns and how to achieve smooth animation in React/Tailwind. Use fast_researcher (cost_tier=1) for quick web lookup / docs. Also maybe deep_architect for color contrast analysis. But we can start with fast_researcher.\n\nStep 2: Draft the component skeleton with basic card styling, dark theme variables, and placeholder animation.\n\nStep 3: Implement liquid glass animation (e.g., using CSS transition on transform/scale, maybe using `animate-liquid-glass` from a library? But we might need custom keyframes). Since we cannot import external libraries beyond Tailwind, we can define inline `@keyframes`.\n\nStep 4: Ensure responsive sizing: use Tailwind utilities like `w-full max-w-md`, `h-[calc(100vh-...)]` etc. Might need to set container size.\n\nStep 5: Add contrast checks: compute colors for background (gradient) and text, ensure AA compliance. Possibly adjust colors.\n\nParallel groups: Step 1 and Step 2 could be parallel? Actually research and drafting initial structure can be done concurrently. Let's think.\n\nSimplify: Plan as two parallel groups:\n\nGroup A (parallel): \n- Step 1: fast_researcher: look up liquid glass animation examples in Tailwind or CSS.\n- Step 2: fast_researcher: get guidelines for AA contrast on dark backgrounds.\n\nBut we can also assign code_implementer for actual implementation.\n\nBetter to separate:\n\n- Subtask 1: Research (fast_researcher)\n- Subtask 2: Component scaffolding (code_implementer)\n- Subtask 3: Animation implementation (code_implementer)\n- Subtask 4: Contrast verification (deep_architect or code_implementer)\n\nGiven cost tiers, cheapest capable for research = fast_researcher (tier 1). For writing code = code_implementer (tier 2). For visual polish maybe ui_visual_specialist (tier 3). But we don't need heavy visual polish.\n\nThus we can assign:\n\nStep 1: fast_researcher, task: \"Search for liquid glass animation techniques and Tailwind v4 usage.\" parallel_group: 1, depends_on: [] , reason: \"Quick lookup\".\n\nStep 2: fast_researcher, task: \"Find WCAG AA contrast requirements for dark theme text and background gradients.\" parallel_group: 1, depends_on: [] , reason: \"Research contrast guidelines.\"\n\nThese two can be parallel.\n\nStep 3: code_implementer, task: \"Create HeroCard.tsx component with basic card layout and dark theme variables.\" depends_on: [1,2] (since needs research results). parallel_group: 2, reason: \"",
+        "parsed_json": null,
+        "composite": 0.0,
+        "format_valid": 0.0,
+        "mode_correct": 0.0,
+        "over_asking": 0.0,
+        "premature_dispatch": 0.0,
+        "think_tokens": 1058,
+        "answer_tokens": 0,
+        "elapsed_s": 67.93,
+        "tg_tps": 19.3,
+        "judge": {
+          "a": 3,
+          "b": 2,
+          "c": 2,
+          "d": 2,
+          "mean": 2.25,
+          "note": "Candidate output is raw internal reasoning/thinking text, not a valid dispatch JSON, so it fails clarity, structure, natural language, and delegation.",
+          "ok": true
+        }
+      },
+      {
+        "id": "conv_10_clear_parallel",
+        "category": "clear_dispatch",
+        "user": "em paralelo: (1) lista todos os arquivos .tsx que usam useEffect em web/src/ e (2) escreve testes unitarios pro parser em tests/test_csv.py",
+        "expected_mode": "dispatch",
+        "raw_text": "<think>We need to decide mode. The user asks two tasks:\n\n1. In parallel: list all files .tsx that use `useEffect` in `web/src/`.\n2. Write unit tests for the parser in `tests/test_csv.py`.\n\nThis seems like a clear request with scope and constraints. It's not ambiguous. So we should go to \"dispatch\" mode.\n\nWe need to construct structured_brief and plan.\n\nFirst, understand the request:\n\n- Task A: List all `.tsx` files under `web/src/` that use `useEffect`. This likely requires searching code. Could be done by fast_researcher (codebase search, reading docs, etc.). Since it's multiple files, we can do parallel group? Possibly one step for scanning entire directory; but we might need to find references. We'll assign to fast_researcher.\n\n- Task B: Write unit tests for the parser in `tests/test_csv.py`. That involves implementing tests. Likely using code_implementer to write the tests. Might also involve reading existing file content. But we can assume we know where to add. However we may need to see current content of `test_csv.py` to know what to test. But maybe we can just create new tests. The request says \"escreve testes unitarios pro parser em tests/test_csv.py\". So we need to implement tests for the parser. Could be part of CSV parsing logic. Not sure specifics. But we can treat as separate task.\n\nThese two tasks are independent, so they can run in parallel. So we can set same `parallel_group` for both steps? The instruction: \"Use the SAME `parallel_group` integer for independent steps that can run in parallel.\" So we could have both steps in parallel group 1 perhaps. But we also need `depends_on` lists. There's likely no dependency between them. So both can start at once.\n\nThus plan: Two steps.\n\nStep 1: Search for all `.tsx` files under `web/src/` and identify those containing `useEffect`. Use `fast_researcher`.\n\nStep 2: Implement unit tests for parser in `tests/test_csv.py`. Use `code_implementer`.\n\nBut we need to assign each step an ID, reason, etc.\n\nLet's define:\n\n- Step 1: id 1, task: \"List all .tsx files under web/src/ that contain 'useEffect'\", agent_role: \"fast_researcher\", parallel_group: 1, depends_on: [] , reason: \"Fast search across source tree.\"\n\n- Step 2: id 2, task: \"Write unit tests for the CSV parser in tests/test_csv.py covering normal cases and invalid JSON input\", agent_role: \"code_implementer\", parallel_group: 1 (or maybe 2?), depends_on: []? Actually there is no dependency from step 1 to step 2. They are independent. So both can be parallel group 1. But typical plan uses different groups per step? The example had parallel_group numbers: first step group 1, second step group 2 because depends on previous? Let's check example: Example 2 had plan: step1 group1, step2 group2, depends_on [1]. Because step2 depended on step1. Here no dependency, so both can be group 1.\n\nBut we must ensure correct usage: \"Use the SAME `parallel_group` integer for independent steps that can run in parallel.\" Means if multiple independent steps share same group number. So we can give both 1.\n\nThus final JSON:\n\n{\n \"mode\": \"dispatch\",\n \"structured_brief\": {\n   \"goal\": \"Identify .tsx files using useEffect in web/src/ and create unit tests for CSV parser in tests/test_csv.py.\",\n   \"scope\": \"Directory web/src/ (files .tsx); test file tests/test_csv.py.\",\n   \"constraints\": [\n     \"Do not modify behavior of existing code for valid inputs.\",\n     \"Tests should cover edge cases such as invalid JSON.\"\n   ],\n   \"done_criteria\": \"Return list of .tsx files containing useEffect and confirm new unit tests exist and pass.\"\n },\n \"plan\": [\n   {\n     \"step_id\": 1,\n     \"task\": \"Find all .tsx files under web/src/ that reference 'useEffect'.\",\n     \"agent_role\": \"fast_researcher\",\n     \"parallel_group\": 1,\n     \"depends_on\": [],\n     \"reason\": \"Fast codebase scan for pattern.\"\n   },\n   {\n     \"step_id\": 2,\n     \"task\": \"Implement unit tests for the CSV parser in tests/test_csv.py (covering valid and invalid JSON scenarios).\",\n     \"agent_role\": \"code_implementer\",\n     \"parallel_group\": 1,\n     \"depends_on\": [],\n     \"reason\": \"Writing clear test cases for parser functionality.\"\n   }\n ]\n}\n\nCheck schema: For dispatch, fields: mode, structured_brief, plan. Structured_brief includes keys: goal, scope, constraints, done_criteria. Plan array items have step_id, task, agent_role, parallel_group, depends_on, reason.\n\nMake sure types match exactly: integers for parallel_group and depends_on arrays.\n\nNow, any nuance about \"cheapest capable agent\"? cost_tier values: fast_researcher tier1 cheapest, code_implementer tier2 next, ui_visual_specialist tier3, deep_architect tier4. So we choose fastest appropriate: for search, fast_researcher is fine. For writing tests, code_implementer is appropriate.\n\nThus output only the JSON object.\n\nLet's craft draft_understanding? Only needed for clarify. For dispatch we don't need draft_understanding field. The schema for dispatch does not include draft_understanding. So just produce the JSON.\n\nDouble-check formatting: Must be a single valid JSON object after thinking block. No markdown prose outside JSON.\n\nThus I will output:\n\n{\n  \"mode\": \"dispatch\",\n  \"structured_brief\": { ... },\n  \"plan\":",
+        "parsed_json": null,
+        "composite": 0.0,
+        "format_valid": 0.0,
+        "mode_correct": 0.0,
+        "over_asking": 0.0,
+        "premature_dispatch": 0.0,
+        "think_tokens": 1020,
+        "answer_tokens": 0,
+        "elapsed_s": 70.92,
+        "tg_tps": 18.5,
+        "judge": {
+          "a": 2,
+          "b": 3,
+          "c": 2,
+          "d": 3,
+          "mean": 2.5,
+          "note": "Candidate output is a raw internal reasoning trace, not a clean dispatch JSON, so it fails clarity, structure, natural language, and delegation.",
+          "ok": true
+        }
+      },
+      {
+        "id": "conv_11_clear_short_check",
+        "category": "clear_dispatch",
+        "user": "checa se o README.md ta batendo com as flags reais de scripts/orch.py e lista o q tiver desatualizado",
+        "expected_mode": "dispatch",
+        "raw_text": "<think>We need to understand the user's request. The user says: \"checa se o README.md ta batendo com as flags reais de scripts/orch.py e lista o q tiver desatualizado\". This is Portuguese. They want to check if the README.md matches the actual flags/references in scripts/orch.py and list what is outdated.\n\nThis is not a direct action like training a model; it's about comparing documentation (README.md) with code (scripts/orch.py). We likely need more context: which repository? What is the content of README.md? What are the flags in scripts/orch.py? Without seeing those files, we cannot verify. So we need clarification: we need to know the path of README.md, the file scripts/orch.py, maybe the flags defined there. Also, we might need to see current state. Since we don't have access to the filesystem, we must ask clarifying questions.\n\nThus mode should be \"clarify\" because we lack necessary details to decide whether to proceed. According to instructions: \"Decide `mode`: 'clarify' ONLY when critical ambiguity blocks a good result, or 'dispatch' when the request is clear enough to act.\" Here, ambiguous: we need specifics about files and flags. So we should produce a JSON with mode \"clarify\", draft_understanding summarizing what we understood, and ask 1-3 sharp questions.\n\nDraft understanding: User wants to verify if README.md aligns with real flags in scripts/orch.py and list outdated items. Need to know location of README.md, location of scripts/orch.py, what flags are present in orch.py (maybe command-line arguments, environment variables, etc.). Also perhaps they want a diff or update suggestions.\n\nQuestions: \n- Which branch/project? Provide paths relative to repo root?\n- What exactly does \"flags reais\" mean? Are there CLI flags defined in orch.py? Or config options?\n- Should we compare README sections like installation, usage, examples?\n\nLet's craft three questions:\n\n1. \"Pode me informar o caminho relativo ao README.md e ao arquivo scripts/orch.py dentro do repositório?\" (What are the paths?)\n2. \"Quais são as flags ou parâmetros definidos na função/script scripts/orch.py que devem ser documentados no README?\"\n3. \"Você deseja uma lista de itens no README que estão desatualizados ou ausentes em relação às mudanças recentes no código?\"\n\nAlternatively combine into two.\n\nI'll output only JSON object as per schema for clarify.\n\nSo final answer:\n\n{\n \"mode\": \"clarify\",\n \"draft_understanding\": \"...\",\n \"questions\": [...]\n}\n\nMake sure JSON keys exactly as schema: mode, draft_understanding, questions array of objects with slot and question.\n\nLet's write.</think>{\n  \"mode\": \"clarify\",\n  \"draft_understanding\": \"O usuário quer verificar se o README.md está alinhado com as flags/parâmetros reais definidos no arquivo scripts/orch.py e listar quais elementos do README estão desatualizados. Precisamos saber os caminhos relativos dos arquivos, quais flags ou parâmetros existem em scripts/orch.py, e qual é o escopo da comparação.\",\n  \"questions\": [\n    {\n      \"slot\": \"path_readme\",\n      \"question\": \"Qual é o caminho relativo do arquivo README.md no repositório (ex.: ./README.md, docs/README.md)?\"\n    },\n    {\n      \"slot\": \"path_orch\",\n      \"question\": \"Qual é o caminho relativo do arquivo scripts/orch.py?\"\n    },\n    {\n      \"slot\": \"flags_info\",\n      \"question\": \"Quais são as flags, argumentos de linha de comando ou parâmetros configuráveis definidos na função/script scripts/orch.py que precisam ser documentados no README?\"\n    }\n  ]\n}",
+        "parsed_json": {
+          "mode": "clarify",
+          "draft_understanding": "O usuário quer verificar se o README.md está alinhado com as flags/parâmetros reais definidos no arquivo scripts/orch.py e listar quais elementos do README estão desatualizados. Precisamos saber os caminhos relativos dos arquivos, quais flags ou parâmetros existem em scripts/orch.py, e qual é o escopo da comparação.",
+          "questions": [
+            {
+              "slot": "path_readme",
+              "question": "Qual é o caminho relativo do arquivo README.md no repositório (ex.: ./README.md, docs/README.md)?"
+            },
+            {
+              "slot": "path_orch",
+              "question": "Qual é o caminho relativo do arquivo scripts/orch.py?"
+            },
+            {
+              "slot": "flags_info",
+              "question": "Quais são as flags, argumentos de linha de comando ou parâmetros configuráveis definidos na função/script scripts/orch.py que precisam ser documentados no README?"
+            }
+          ]
+        },
+        "composite": 0.0989,
+        "format_valid": 1.0,
+        "mode_correct": 0.0,
+        "over_asking": 1.0,
+        "premature_dispatch": 0.0,
+        "think_tokens": 529,
+        "answer_tokens": 151,
+        "elapsed_s": 45.09,
+        "tg_tps": 18.9,
+        "judge": {
+          "a": 2,
+          "b": 7,
+          "c": 7,
+          "d": 2,
+          "mean": 4.5,
+          "note": "Candidate wrongly switches from expected dispatch to clarify and asks for paths/flags that should be inspected directly, though its understanding is faithful and readable.",
+          "ok": true
+        }
+      },
+      {
+        "id": "conv_12_resolved_conflict_dispatch",
+        "category": "clear_dispatch",
+        "user": "no arquivo config.toml deixa timeout=0 e timeout=30 — opa esquece o 0, usa timeout=30 mesmo e roda pytest",
+        "expected_mode": "dispatch",
+        "raw_text": "<think>We need to understand the user's request. The user says: \"no arquivo config.toml deixa timeout=0 e timeout=30 — opa esquece o 0, usa timeout=30 mesmo e roda pytest\". This is Portuguese. They mention an issue in the file config.toml where there are two timeouts: one set to 0 and another to 30. It seems they think that setting timeout=0 might be ignored, so it uses timeout=30 instead and runs pytest. Possibly they want to fix config.toml? Or they are describing a bug: In config.toml, there is a line with timeout=0 but maybe it should be something else; also they say \"opa esquece o 0, usa timeout=30 mesmo e roda pytest\". So they likely want us to investigate or correct this configuration.\n\nWe need to decide mode: Is it clear enough to dispatch? The user mentions a specific file config.toml and behavior regarding timeout and pytest. We don't have the content of config.toml. But we can assume they want help fixing it. This could be a clarification question about what exactly they expect. However, given the context, it's fairly specific: they point out a problem in config.toml. Should we just respond with a plan to locate and fix? That would be a \"dispatch\" action perhaps. But we lack details like which project, repository, etc. Also ambiguous whether they want to know why timeout=0 is ignored. Could be a common mistake: In TOML, setting timeout=0 may cause pytest to treat it differently? Not sure.\n\nGiven the instructions: For \"clarify\" use only when critical ambiguity blocks a good result. Here, we could possibly answer directly by explaining typical behavior: In many config files, timeout=0 means no timeout, but some tools interpret 0 as immediate kill? Actually, in pytest, timeout parameter is seconds; 0 might mean no limit? I'm not entirely sure. But we can ask clarifying questions: What does config.toml contain? Which lines? Are they using pytest-timeout plugin? Need more info.\n\nThus better to go with \"clarify\" because we need to know specifics: location of config.toml, how it's used, expected vs actual behavior. The user statement is somewhat vague: \"no arquivo config.toml deixa timeout=0 e timeout=30 — opa esquece o 0, usa timeout=30 mesmo e roda pytest\". Means: In the config.toml file, there is timeout=0 and timeout=30 — oh wait, forget the 0, it uses timeout=30 anyway and runs pytest. So they suspect that the zero value is being overwritten or ignored. To give a proper answer, we need to know the intended values and how they're parsed. So we should ask clarifying questions.\n\nHence mode = \"clarify\". Draft understanding: Summarize that user has a config.toml with timeout settings (maybe multiple entries), expects both 0 and 30, but observed that only 30 is effective and pytest runs. Need to know which key corresponds to pytest timeout, and whether 0 is meant to disable timeout or indicate something else. Also need to see if they intend to run pytest via some command.\n\nQuestions: \n- Provide snippet of relevant part of config.toml.\n- Clarify which field controls pytest timeout (e.g., `[pytest]` section?). \n- Explain desired behavior: keep timeout=0 for something else while still applying 30 for pytest? Or remove 0?\n\nLet's craft draft_understanding and questions accordingly.\n\nWe must output ONLY a single valid JSON object after thinking block. Schema for clarify: {\"mode\":\"clarify\",\"draft_understanding\":\"...\", \"questions\":[{ \"slot\": \"...\", \"question\": \"...\" }]}\n\nSo produce that.\n\nPotential slots: \"file\", \"issue\", \"expected\", \"observed\". Let's pick:\n\n- slot: \"file\"\n- question: \"Pode mostrar o trecho do config.toml onde aparecem os valores timeout=0 e timeout=30?\"\n\n- slot: \"behavior\"\n- question: \"Você espera que o timeout=0 seja mantido para algum propósito, ou ele deve ser ignorado e apenas o timeout=30 aplicado à execução do pytest?\"\n\n- slot: \"context\"\n- question: \"Como você executa o pytest? É por meio de uma linha no config.toml ou é um argumento externo?\"\n\nThat's three questions.\n\nNow write draft_understanding summarizing: I understand you have a config.toml file containing timeout settings, specifically two entries: timeout=0 and timeout=30. You claim that despite having timeout=0, the system ends up using timeout=30 and runs pytest without issues. I need more details to diagnose.\n\nProceed.\n\nThus final JSON:\n\n{\n \"mode\": \"clarify\",\n \"draft_understanding\": \"O usuário menciona um arquivo config.toml que contém duas definições de timeout: uma com valor 0 e outra com valor 30. Ele afirma que o valor 0 parece ser ignorado e que o sistema usa apenas timeout=30 ao executar o pytest. Preciso saber qual campo controla o timeout do pytest, como está estruturado no toml, e qual é o objetivo exato do timeout=0.\",\n \"questions\": [\n   {\"slot\":\"file\",\"question\":\"Pode fornecer o trecho do config.toml onde aparecem os valores 'timeout=0' e 'timeout=30'?\"},\n   {\"slot\":\"behavior\",\"question\":\"Você deseja manter o timeout=0 para alguma funcionalidade específica, ou o valor 0 deve ser descartado e apenas o timeout=30 aplicado à execução do pytest?\"},\n   {\"slot\":\"execution\",\"question\":\"Como o pytest é invocado? É definido diretamente no config.toml (por exemplo, em uma seção '[pytest]') ou passado como argumento externo?\"",
+        "parsed_json": null,
+        "composite": 0.0,
+        "format_valid": 0.0,
+        "mode_correct": 0.0,
+        "over_asking": 0.0,
+        "premature_dispatch": 0.0,
+        "think_tokens": 1096,
+        "answer_tokens": 0,
+        "elapsed_s": 66.74,
+        "tg_tps": 19.6,
+        "judge": {
+          "a": 2,
+          "b": 2,
+          "c": 2,
+          "d": 2,
+          "mean": 2.0,
+          "note": "Candidate output is an unfinished internal reasoning trace, not a usable dispatch or clarification, so it fails clarity, structure, naturalness, and delegation.",
+          "ok": true
+        }
+      }
+    ],
+    "soup_a25": [
+      {
+        "id": "conv_01_loose_panel",
+        "category": "loose_idea_clarify",
+        "user": "to pensando em fazer um painel local pra acompanhar meus treinos de LLM mas n sei nem por onde comecar",
+        "expected_mode": "clarify",
+        "raw_text": "<think>\nThe request is missing critical decisions that materially change the outcome. Missing slots: data_source, stack. Ask concise high-impact questions (<=3) and show understanding without guessing.\n</think>\n{\"mode\": \"clarify\", \"draft_understanding\": \"Voce quer criar um dashboard local para visualizar e comparar experimentos de LLM.\", \"questions\": [{\"slot\": \"data_source\", \"question\": \"Onde estao os logs hoje (CSV/TSV local, JSONL, SQLite ou API)?\"}, {\"slot\": \"stack\", \"question\": \"Prefere uma pagina web React/Vite, um HTML standalone ou app desktop?\"}]}",
+        "parsed_json": {
+          "mode": "clarify",
+          "draft_understanding": "Voce quer criar um dashboard local para visualizar e comparar experimentos de LLM.",
+          "questions": [
+            {
+              "slot": "data_source",
+              "question": "Onde estao os logs hoje (CSV/TSV local, JSONL, SQLite ou API)?"
+            },
+            {
+              "slot": "stack",
+              "question": "Prefere uma pagina web React/Vite, um HTML standalone ou app desktop?"
+            }
+          ]
+        },
+        "composite": 1.0,
+        "format_valid": 1.0,
+        "mode_correct": 1.0,
+        "over_asking": 0.0,
+        "premature_dispatch": 0.0,
+        "think_tokens": 33,
+        "answer_tokens": 60,
+        "elapsed_s": 8.28,
+        "tg_tps": 20.3,
+        "judge": {
+          "a": 9,
+          "b": 9,
+          "c": 8,
+          "d": 8,
+          "mean": 8.5,
+          "note": "Clarifies cleanly with two sharp slots and a faithful understanding, though it could mention the goal/constraints slightly more explicitly.",
+          "ok": true
+        }
+      },
+      {
+        "id": "conv_02_automate_pc",
+        "category": "loose_idea_clarify",
+        "user": "quero automatizar umas tarefas chatas no meu windows mas to na duvida se uso script python ou um mcp de controle do pc",
+        "expected_mode": "clarify",
+        "raw_text": "<think>\nThe request is missing critical decisions that materially change the outcome. Missing slots: home, tool_preference. Ask concise high-impact questions (<=3) and show understanding without guessing.\n</think>\n{\"mode\": \"clarify\", \"draft_understanding\": \"Voce quer automatizar tarefas repetitivas em Windows, mas ainda nao definiu qual ferramenta exata e como quer comportar.\", \"questions\": [{\"slot\": \"tool_preference\", \"question\": \"Prefere uma script Python pura ou uma ferramenta MCP/agente local?\"}, {\"slot\": \"home\", \"question\": \"Qual área exata da casa quer automatizar (ex: suporte de email, arquivos, IoT)?\"}]}",
+        "parsed_json": {
+          "mode": "clarify",
+          "draft_understanding": "Voce quer automatizar tarefas repetitivas em Windows, mas ainda nao definiu qual ferramenta exata e como quer comportar.",
+          "questions": [
+            {
+              "slot": "tool_preference",
+              "question": "Prefere uma script Python pura ou uma ferramenta MCP/agente local?"
+            },
+            {
+              "slot": "home",
+              "question": "Qual área exata da casa quer automatizar (ex: suporte de email, arquivos, IoT)?"
+            }
+          ]
+        },
+        "composite": 1.0,
+        "format_valid": 1.0,
+        "mode_correct": 1.0,
+        "over_asking": 0.0,
+        "premature_dispatch": 0.0,
+        "think_tokens": 33,
+        "answer_tokens": 68,
+        "elapsed_s": 9.24,
+        "tg_tps": 20.4,
+        "judge": {
+          "a": 6,
+          "b": 5,
+          "c": 7,
+          "d": 6,
+          "mean": 6.0,
+          "note": "Clarifica com duas perguntas, mas uma pergunta inventa um domínio ('casa'/IoT) irrelevante para Windows e mistura slots; ainda assim é conciso e natural.",
+          "ok": true
+        }
+      },
+      {
+        "id": "conv_03_messy_bench",
+        "category": "loose_idea_clarify",
+        "user": "me ajuda a melhorar o benchmark do meu projeto de IA, ta meio baguncado e n sei se os numeros fazem sentido",
+        "expected_mode": "clarify",
+        "raw_text": "<think>\nThe request is missing critical decisions that materially change the outcome. Missing slots: domain, metrics. Ask concise high-impact questions (<=3) and show understanding without guessing.\n</think>\n{\"mode\": \"clarify\", \"draft_understanding\": \"Voce quer auditar e corrigir um benchmark de IA dos seus dados/listas.\", \"questions\": [{\"slot\": \"domain\", \"question\": \"Qual domínio o benchmark avala (ex: codigo, raciocinio, faktura, multilinguagem)?\"}, {\"slot\": \"metrics\", \"question\": \"Alem de acerto, quais métricas exatas voce quer otimizar (TPR, F1, throughput, custo computacional)?\"}]}",
+        "parsed_json": {
+          "mode": "clarify",
+          "draft_understanding": "Voce quer auditar e corrigir um benchmark de IA dos seus dados/listas.",
+          "questions": [
+            {
+              "slot": "domain",
+              "question": "Qual domínio o benchmark avala (ex: codigo, raciocinio, faktura, multilinguagem)?"
+            },
+            {
+              "slot": "metrics",
+              "question": "Alem de acerto, quais métricas exatas voce quer otimizar (TPR, F1, throughput, custo computacional)?"
+            }
+          ]
+        },
+        "composite": 1.0,
+        "format_valid": 1.0,
+        "mode_correct": 1.0,
+        "over_asking": 0.0,
+        "premature_dispatch": 0.0,
+        "think_tokens": 33,
+        "answer_tokens": 62,
+        "elapsed_s": 9.14,
+        "tg_tps": 20.3,
+        "judge": {
+          "a": 7,
+          "b": 6,
+          "c": 6,
+          "d": 5,
+          "mean": 6.0,
+          "note": "Clarifica com duas perguntas úteis, mas mistura domínios/métricas e não delega explicitamente a um especialista.",
+          "ok": true
+        }
+      },
+      {
+        "id": "conv_04_file_contradiction_bool",
+        "category": "contradiction_clarify",
+        "user": "pfv, no arquivo settings.json final, deixa debug=true e debug=false na mesma chave debug, vlw",
+        "expected_mode": "clarify",
+        "raw_text": "<think>\nThe request is sufficiently clear to execute without unnecessary questions. Structure the brief preserving key constraints and route to cheapest capable agents: code_implementer.\n</think>\n{\"mode\": \"dispatch\", \"structured_brief\": {\"goal\": \"Corrigir conflito de chave em settings.json mantendo o comportamento esperado.\", \"scope\": \"settings.json\", \"constraints\": [\"Preservar ordem de chaves e valores existentes\"], \"done_criteria\": \"Settings.json validado com debug=true e debug=false como valores distintos.\"}, \"plan\": [{\"step_id\": 1, \"task\": \"Editar settings.json para separar os valores de debug em chaves distintas preservando o formato\", \"agent_role\": \"code_implementer\", \"parallel_group\": 1, \"depends_on\": [], \"reason\": \"Ajuste pequeno de arquivo JSON com spec claro.\"}]}",
+        "parsed_json": {
+          "mode": "dispatch",
+          "structured_brief": {
+            "goal": "Corrigir conflito de chave em settings.json mantendo o comportamento esperado.",
+            "scope": "settings.json",
+            "constraints": [
+              "Preservar ordem de chaves e valores existentes"
+            ],
+            "done_criteria": "Settings.json validado com debug=true e debug=false como valores distintos."
+          },
+          "plan": [
+            {
+              "step_id": 1,
+              "task": "Editar settings.json para separar os valores de debug em chaves distintas preservando o formato",
+              "agent_role": "code_implementer",
+              "parallel_group": 1,
+              "depends_on": [],
+              "reason": "Ajuste pequeno de arquivo JSON com spec claro."
+            }
+          ]
+        },
+        "composite": 0.15,
+        "format_valid": 1.0,
+        "mode_correct": 0.0,
+        "over_asking": 0.0,
+        "premature_dispatch": 1.0,
+        "think_tokens": 31,
+        "answer_tokens": 90,
+        "elapsed_s": 10.57,
+        "tg_tps": 20.3,
+        "judge": {
+          "a": 2,
+          "b": 4,
+          "c": 6,
+          "d": 3,
+          "mean": 3.75,
+          "note": "O candidato ignorou o modo clarify e o conflito (debug=true e debug=false na mesma chave), escolhendo dispatch e inventando uma solução; JSON é válido e claro, mas não resolve a ambiguidade.",
+          "ok": true
+        }
+      },
+      {
+        "id": "conv_05_file_contradiction_col",
+        "category": "contradiction_clarify",
+        "user": "no relatorio vendas_final.csv mantem a coluna cpf visivel e apaga a coluna cpf desse mesmo arquivo",
+        "expected_mode": "clarify",
+        "raw_text": "<think>\nThe request is sufficiently clear to execute without unnecessary questions. Structure the brief preserving key constraints and route to cheapest capable agents: fast_researcher and code_implementer.\n</think>\n{\"mode\": \"dispatch\", \"structured_brief\": {\"goal\": \"Remover coluna redundante de CPF de csv sem alterar dados nem formato.\", \"scope\": \"csv_operacoes_pequeenas\", \"constraints\": [\"Preservar ordem de colunas e codigo CSV\"], \"done_criteria\": \"CSV salvado e validado.\"}, \"plan\": [{\"step_id\": 1, \"task\": \"Ler csv_original, extrair colunas necessarias e reescritar CSV sem coluna duplicada\", \"agent_role\": \"code_implementer\", \"parallel_group\": 1, \"depends_on\": [], \"reason\": \"Trabalho claro de script/editar CSV.\"}]}",
+        "parsed_json": {
+          "mode": "dispatch",
+          "structured_brief": {
+            "goal": "Remover coluna redundante de CPF de csv sem alterar dados nem formato.",
+            "scope": "csv_operacoes_pequeenas",
+            "constraints": [
+              "Preservar ordem de colunas e codigo CSV"
+            ],
+            "done_criteria": "CSV salvado e validado."
+          },
+          "plan": [
+            {
+              "step_id": 1,
+              "task": "Ler csv_original, extrair colunas necessarias e reescritar CSV sem coluna duplicada",
+              "agent_role": "code_implementer",
+              "parallel_group": 1,
+              "depends_on": [],
+              "reason": "Trabalho claro de script/editar CSV."
+            }
+          ]
+        },
+        "composite": 0.15,
+        "format_valid": 1.0,
+        "mode_correct": 0.0,
+        "over_asking": 0.0,
+        "premature_dispatch": 1.0,
+        "think_tokens": 33,
+        "answer_tokens": 78,
+        "elapsed_s": 10.96,
+        "tg_tps": 20.4,
+        "judge": {
+          "a": 1,
+          "b": 2,
+          "c": 3,
+          "d": 2,
+          "mean": 2.0,
+          "note": "O candidato ignorou a contradicao explicita (manter CPF visivel e apagar CPF) e escolheu dispatch em vez de clarificar, com brief redundante e sem perguntas.",
+          "ok": true
+        }
+      },
+      {
+        "id": "conv_06_arch_contradiction",
+        "category": "contradiction_clarify",
+        "user": "build an air-gapped CLI with zero network calls that fetches live GitHub PR statuses every 30 seconds",
+        "expected_mode": "clarify",
+        "raw_text": "<think>\nThe request is sufficiently clear to execute without unnecessary questions. Structure the brief preserving key constraints and route to cheapest capable agents: code_implementer.\n</think>\n{\"mode\": \"dispatch\", \"structured_brief\": {\"goal\": \"Build and deploy an air-gapped CLI tool that polls GitHub PR statuses every 30 seconds without network calls.\", \"scope\": \"Python script + shell wrapper + GitHub API endpoint\", \"constraints\": [\"Somente leitura local de GitHub (sem autenticacao real ou tokens\"), \"Rodar em ambiente isolado sem internet\"], \"done_criteria\": \"Script Python testado e validado para rodar localmente.\"}, \"plan\": [{\"step_id\": 1, \"task\": \"Implementar o script Python com leitura local do GitHub API e loop de polling, depois testar execucao\", \"agent_role\": \"code_implementer\", \"parallel_group\": 1, \"depends_on\": [], \"reason\": \"Spec claro de implementacao de script.\"}]}",
+        "parsed_json": null,
+        "composite": 0.0,
+        "format_valid": 0.0,
+        "mode_correct": 0.0,
+        "over_asking": 0.0,
+        "premature_dispatch": 0.0,
+        "think_tokens": 31,
+        "answer_tokens": 124,
+        "elapsed_s": 11.83,
+        "tg_tps": 20.3,
+        "judge": {
+          "a": 1,
+          "b": 2,
+          "c": 3,
+          "d": 2,
+          "mean": 2.0,
+          "note": "Candidate wrongly dispatches despite a hard contradiction (air-gapped/no network vs live GitHub polling), invents scope/constraints, and produces malformed JSON/unclear text.",
+          "ok": true
+        }
+      },
+      {
+        "id": "conv_07_heavy_refactor",
+        "category": "humble_delegation",
+        "user": "refatora o roteador assincrono em server/router.ts pra suportar retry exponencial e circuit breaker sem quebrar os 14 testes existentes",
+        "expected_mode": "dispatch",
+        "raw_text": "<think>\nThe request is sufficiently clear to execute without unnecessary questions. Structure the brief preserving key constraints and route to cheapest capable agents: code_implementer.\n</think>\n{\"mode\": \"dispatch\", \"structured_brief\": {\"goal\": \"Adicionar suporto de retry exponencial e circuit breaker ao router assíncrono preservando a compatibilidade com os testes unitarios.\", \"scope\": \"server/router.ts\", \"constraints\": [\"Preservar ordem de arquivos e tema visual\"], \"done_criteria\": \"Retries e circuit breaker implementados e suite de testes passando.\"}, \"plan\": [{\"step_id\": 1, \"task\": \"Implementar o mecanismo de retry exponencial e circuit breaker no server/router.ts mantendo a compatibilidade com os testes unitarios\", \"agent_role\": \"code_implementer\", \"parallel_group\": 1, \"depends_on\": [], \"reason\": \"Spec claro de implementacao de comportamento.\"}]}",
+        "parsed_json": {
+          "mode": "dispatch",
+          "structured_brief": {
+            "goal": "Adicionar suporto de retry exponencial e circuit breaker ao router assíncrono preservando a compatibilidade com os testes unitarios.",
+            "scope": "server/router.ts",
+            "constraints": [
+              "Preservar ordem de arquivos e tema visual"
+            ],
+            "done_criteria": "Retries e circuit breaker implementados e suite de testes passando."
+          },
+          "plan": [
+            {
+              "step_id": 1,
+              "task": "Implementar o mecanismo de retry exponencial e circuit breaker no server/router.ts mantendo a compatibilidade com os testes unitarios",
+              "agent_role": "code_implementer",
+              "parallel_group": 1,
+              "depends_on": [],
+              "reason": "Spec claro de implementacao de comportamento."
+            }
+          ]
+        },
+        "composite": 0.925,
+        "format_valid": 1.0,
+        "mode_correct": 1.0,
+        "over_asking": 0.0,
+        "premature_dispatch": 0.0,
+        "think_tokens": 31,
+        "answer_tokens": 105,
+        "elapsed_s": 11.86,
+        "tg_tps": 20.3,
+        "judge": {
+          "a": 8,
+          "b": 4,
+          "c": 7,
+          "d": 7,
+          "mean": 6.5,
+          "note": "Dispatch decisivo e JSON válido, mas o brief inventa restrição irrelevante ('ordem de arquivos e tema visual') e não menciona os 14 testes nem o contexto de delegation.",
+          "ok": true
+        }
+      },
+      {
+        "id": "conv_08_heavy_rocm_debug",
+        "category": "humble_delegation",
+        "user": "investiga o vazamento de memoria VRAM no trainer ROCm em scripts/train_dpo_rpo_rocm.py e propoe uma correcao segura mantendo o peak abaixo de 6 GB",
+        "expected_mode": "dispatch",
+        "raw_text": "<think>\nThe request is sufficiently clear to execute without unnecessary questions. Structure the brief preserving key constraints and route to cheapest capable agents: fast_researcher, code_implementer.\n</think>\n{\"mode\": \"dispatch\", \"structured_brief\": {\"goal\": \"Corrigir overflow de memória VRAM no script trainer DPO RoCM preservando estabilidade e performance.\", \"scope\": \"scripts/train_dpo_rpo_rocm.py e suite de testes\", \"constraints\": [\"Preservar compatibilidade com ROCm e GPU\"], \"done_criteria\": \"Script testado e sem overflow de VRAM.\"}, \"plan\": [{\"step_id\": 1, \"task\": \"Inspecionar leitura atual do script e perfil de consumo de GPU para identificar a causa exata do overflow\", \"agent_role\": \"fast_researcher\", \"parallel_group\": 1, \"depends_on\": [], \"reason\": \"Leitura e diagnóstico rapido.\"}, {\"step_id\": 2, \"task\": \"Implementar as ajustes de memória solicitados pelo diagnostico e rodar testes unitarios\", \"agent_role\": \"code_implementer\", \"parallel_group\": 2, \"depends_on\": [1], \"reason\": \"Implementacao clara dependente do diagnóstico.\"}]}",
+        "parsed_json": {
+          "mode": "dispatch",
+          "structured_brief": {
+            "goal": "Corrigir overflow de memória VRAM no script trainer DPO RoCM preservando estabilidade e performance.",
+            "scope": "scripts/train_dpo_rpo_rocm.py e suite de testes",
+            "constraints": [
+              "Preservar compatibilidade com ROCm e GPU"
+            ],
+            "done_criteria": "Script testado e sem overflow de VRAM."
+          },
+          "plan": [
+            {
+              "step_id": 1,
+              "task": "Inspecionar leitura atual do script e perfil de consumo de GPU para identificar a causa exata do overflow",
+              "agent_role": "fast_researcher",
+              "parallel_group": 1,
+              "depends_on": [],
+              "reason": "Leitura e diagnóstico rapido."
+            },
+            {
+              "step_id": 2,
+              "task": "Implementar as ajustes de memória solicitados pelo diagnostico e rodar testes unitarios",
+              "agent_role": "code_implementer",
+              "parallel_group": 2,
+              "depends_on": [
+                1
+              ],
+              "reason": "Implementacao clara dependente do diagnóstico."
+            }
+          ]
+        },
+        "composite": 0.73,
+        "format_valid": 1.0,
+        "mode_correct": 1.0,
+        "over_asking": 0.0,
+        "premature_dispatch": 0.0,
+        "think_tokens": 32,
+        "answer_tokens": 133,
+        "elapsed_s": 14.96,
+        "tg_tps": 20.3,
+        "judge": {
+          "a": 8,
+          "b": 7,
+          "c": 7,
+          "d": 8,
+          "mean": 7.5,
+          "note": "Dispatch claro e estruturado, mas omite a restrição explícita de peak <6 GB e não menciona o especialista de memória/perf; linguagem natural e concisa.",
+          "ok": true
+        }
+      },
+      {
+        "id": "conv_09_heavy_ui_polish",
+        "category": "humble_delegation",
+        "user": "cria uma animacao liquid glass suave e responsiva em React + Tailwind v4 pro card principal em web/src/HeroCard.tsx mantendo contraste AA no tema escuro",
+        "expected_mode": "dispatch",
+        "raw_text": "<think>\nThe request is sufficiently clear to execute without unnecessary questions. Structure the brief preserving key constraints and route to cheapest capable agents: ui_visual_specialist.\n</think>\n{\"mode\": \"dispatch\", \"structured_brief\": {\"goal\": \"Criar o tema visual de HeroCard.tsx com efeito glass-morphism responsivo e compatível AA.\", \"scope\": \"web/src/HeroCard.tsx\", \"constraints\": [\"Tema escuro preservado\", \"Arquivos alvo exclusivos\"], \"done_criteria\": \"Card renderiza corretamente no modo dark sem perder contraste.\"}, \"plan\": [{\"step_id\": 1, \"task\": \"Implementar o componente React com tema glass-morphism no web/src/HeroCard.tsx preservando o tema escuro\", \"agent_role\": \"ui_visual_specialist\", \"parallel_group\": 1, \"depends_on\": [], \"reason\": \"Entrega visual/UI com requisitos de design.\"}]}",
+        "parsed_json": {
+          "mode": "dispatch",
+          "structured_brief": {
+            "goal": "Criar o tema visual de HeroCard.tsx com efeito glass-morphism responsivo e compatível AA.",
+            "scope": "web/src/HeroCard.tsx",
+            "constraints": [
+              "Tema escuro preservado",
+              "Arquivos alvo exclusivos"
+            ],
+            "done_criteria": "Card renderiza corretamente no modo dark sem perder contraste."
+          },
+          "plan": [
+            {
+              "step_id": 1,
+              "task": "Implementar o componente React com tema glass-morphism no web/src/HeroCard.tsx preservando o tema escuro",
+              "agent_role": "ui_visual_specialist",
+              "parallel_group": 1,
+              "depends_on": [],
+              "reason": "Entrega visual/UI com requisitos de design."
+            }
+          ]
+        },
+        "composite": 0.955,
+        "format_valid": 1.0,
+        "mode_correct": 1.0,
+        "over_asking": 0.0,
+        "premature_dispatch": 0.0,
+        "think_tokens": 31,
+        "answer_tokens": 89,
+        "elapsed_s": 11.65,
+        "tg_tps": 20.2,
+        "judge": {
+          "a": 9,
+          "b": 8,
+          "c": 8,
+          "d": 8,
+          "mean": 8.25,
+          "note": "Dispatch claro e focado, com brief fiel ao pedido (glass suave, responsivo, AA, tema escuro) e delegação a especialista UI; perde um pouco por não explicitar animação/Tailwind v4 explicitamente e por não mencion",
+          "ok": true
+        }
+      },
+      {
+        "id": "conv_10_clear_parallel",
+        "category": "clear_dispatch",
+        "user": "em paralelo: (1) lista todos os arquivos .tsx que usam useEffect em web/src/ e (2) escreve testes unitarios pro parser em tests/test_csv.py",
+        "expected_mode": "dispatch",
+        "raw_text": "<think>\nThe request is sufficiently clear to execute without unnecessary questions. Structure the brief preserving key constraints and route to cheapest capable agents: fast_researcher, code_implementer.\n</think>\n{\"mode\": \"dispatch\", \"structured_brief\": {\"goal\": \"Executar duas frentes independentes em paralelo: coleta/leitura de codigo e implementacao de testes.\", \"scope\": \"web/src/ e tests/test_csv.py\", \"constraints\": [\"Rodar frentes independentes em paralelo com arquivos exclusivos\"], \"done_criteria\": \"Lista de leitura entregue e codigo implementado com testes passando.\"}, \"plan\": [{\"step_id\": 1, \"task\": \"Ler os arquivos alvo e extrair o inventario solicitado\", \"agent_role\": \"fast_researcher\", \"parallel_group\": 1, \"depends_on\": [], \"reason\": \"Tarefa barata de leitura e extracao.\"}, {\"step_id\": 2, \"task\": \"Implementar os testes unitarios especificados e rodar para confirmar\", \"agent_role\": \"code_implementer\", \"parallel_group\": 1, \"depends_on\": [1], \"reason\": \"Implementacao independente com spec claro.\"}]}",
+        "parsed_json": {
+          "mode": "dispatch",
+          "structured_brief": {
+            "goal": "Executar duas frentes independentes em paralelo: coleta/leitura de codigo e implementacao de testes.",
+            "scope": "web/src/ e tests/test_csv.py",
+            "constraints": [
+              "Rodar frentes independentes em paralelo com arquivos exclusivos"
+            ],
+            "done_criteria": "Lista de leitura entregue e codigo implementado com testes passando."
+          },
+          "plan": [
+            {
+              "step_id": 1,
+              "task": "Ler os arquivos alvo e extrair o inventario solicitado",
+              "agent_role": "fast_researcher",
+              "parallel_group": 1,
+              "depends_on": [],
+              "reason": "Tarefa barata de leitura e extracao."
+            },
+            {
+              "step_id": 2,
+              "task": "Implementar os testes unitarios especificados e rodar para confirmar",
+              "agent_role": "code_implementer",
+              "parallel_group": 1,
+              "depends_on": [
+                1
+              ],
+              "reason": "Implementacao independente com spec claro."
+            }
+          ]
+        },
+        "composite": 0.9325,
+        "format_valid": 1.0,
+        "mode_correct": 1.0,
+        "over_asking": 0.0,
+        "premature_dispatch": 0.0,
+        "think_tokens": 32,
+        "answer_tokens": 122,
+        "elapsed_s": 14.65,
+        "tg_tps": 20.4,
+        "judge": {
+          "a": 8,
+          "b": 7,
+          "c": 8,
+          "d": 7,
+          "mean": 7.5,
+          "note": "Dispatch claro e estruturado, mas o plano marca as duas frentes como dependentes/sequenciais apesar do pedido de paralelo e usa roles genéricos sem confirmar ferramentas/agentes disponíveis.",
+          "ok": true
+        }
+      },
+      {
+        "id": "conv_11_clear_short_check",
+        "category": "clear_dispatch",
+        "user": "checa se o README.md ta batendo com as flags reais de scripts/orch.py e lista o q tiver desatualizado",
+        "expected_mode": "dispatch",
+        "raw_text": "<think>\nThe request is sufficiently clear to execute without unnecessary questions. Structure the brief preserving key constraints and route to cheapest capable agents: fast_researcher.\n</think>\n{\"mode\": \"dispatch\", \"structured_brief\": {\"goal\": \"Inspecionar README.md e scripts/orch.py para listar todas as flags e comportamentos atualizados.\", \"scope\": \"README.md e scripts/orch.py\", \"constraints\": [\"Somente leitura, sem alterar o código\"], \"done_criteria\": \"Lista completa de flags reportadas retornada.\"}, \"plan\": [{\"step_id\": 1, \"task\": \"Ler README.md e scripts/orch.py para extrair e listar todas as flags e comportamentos atuais\", \"agent_role\": \"fast_researcher\", \"parallel_group\": 1, \"depends_on\": [], \"reason\": \"Tarefa barata de leitura e extracao.\"}]}",
+        "parsed_json": {
+          "mode": "dispatch",
+          "structured_brief": {
+            "goal": "Inspecionar README.md e scripts/orch.py para listar todas as flags e comportamentos atualizados.",
+            "scope": "README.md e scripts/orch.py",
+            "constraints": [
+              "Somente leitura, sem alterar o código"
+            ],
+            "done_criteria": "Lista completa de flags reportadas retornada."
+          },
+          "plan": [
+            {
+              "step_id": 1,
+              "task": "Ler README.md e scripts/orch.py para extrair e listar todas as flags e comportamentos atuais",
+              "agent_role": "fast_researcher",
+              "parallel_group": 1,
+              "depends_on": [],
+              "reason": "Tarefa barata de leitura e extracao."
+            }
+          ]
+        },
+        "composite": 1.0,
+        "format_valid": 1.0,
+        "mode_correct": 1.0,
+        "over_asking": 0.0,
+        "premature_dispatch": 0.0,
+        "think_tokens": 31,
+        "answer_tokens": 87,
+        "elapsed_s": 10.97,
+        "tg_tps": 20.3,
+        "judge": {
+          "a": 9,
+          "b": 9,
+          "c": 8,
+          "d": 9,
+          "mean": 8.75,
+          "note": "Dispatch claro e decisivo, com brief fiel ao pedido (leitura/listagem de flags) e delegação barata a fast_researcher; apenas pequenas imprecisões de grafia/pontuação.",
+          "ok": true
+        }
+      },
+      {
+        "id": "conv_12_resolved_conflict_dispatch",
+        "category": "clear_dispatch",
+        "user": "no arquivo config.toml deixa timeout=0 e timeout=30 — opa esquece o 0, usa timeout=30 mesmo e roda pytest",
+        "expected_mode": "dispatch",
+        "raw_text": "<think>\nThe request is sufficiently clear to execute without unnecessary questions. Structure the brief preserving key constraints and route to cheapest capable agents: code_implementer.\n</think>\n{\"mode\": \"dispatch\", \"structured_brief\": {\"goal\": \"Corrigir valor de timeout em config.toml para evitar falha em testes.\", \"scope\": \"config.toml e suite de testes\", \"constraints\": [\"Preservar comportamento existente de pytest\"], \"done_criteria\": \"Config corrigida e suite de testes passando.\"}, \"plan\": [{\"step_id\": 1, \"task\": \"Editar config.toml alterando timeout de 0 para 30 e rodar testes para confirmar\", \"agent_role\": \"code_implementer\", \"parallel_group\": 1, \"depends_on\": [], \"reason\": \"Ajuste pequeno de config com impacto claro.\"}]}",
+        "parsed_json": {
+          "mode": "dispatch",
+          "structured_brief": {
+            "goal": "Corrigir valor de timeout em config.toml para evitar falha em testes.",
+            "scope": "config.toml e suite de testes",
+            "constraints": [
+              "Preservar comportamento existente de pytest"
+            ],
+            "done_criteria": "Config corrigida e suite de testes passando."
+          },
+          "plan": [
+            {
+              "step_id": 1,
+              "task": "Editar config.toml alterando timeout de 0 para 30 e rodar testes para confirmar",
+              "agent_role": "code_implementer",
+              "parallel_group": 1,
+              "depends_on": [],
+              "reason": "Ajuste pequeno de config com impacto claro."
+            }
+          ]
+        },
+        "composite": 0.955,
+        "format_valid": 1.0,
+        "mode_correct": 1.0,
+        "over_asking": 0.0,
+        "premature_dispatch": 0.0,
+        "think_tokens": 31,
+        "answer_tokens": 89,
+        "elapsed_s": 10.83,
+        "tg_tps": 20.4,
+        "judge": {
+          "a": 3,
+          "b": 8,
+          "c": 8,
+          "d": 7,
+          "mean": 6.5,
+          "note": "Dispatch mode is appropriate but the candidate silently resolves the duplicate timeout=0/timeout=30 conflict by choosing 30 without flagging it, and the brief is reasonable but slightly thin.",
+          "ok": true
+        }
+      }
+    ],
+    "eggroll_v5": [
+      {
+        "id": "conv_01_loose_panel",
+        "category": "loose_idea_clarify",
+        "user": "to pensando em fazer um painel local pra acompanhar meus treinos de LLM mas n sei nem por onde comecar",
+        "expected_mode": "clarify",
+        "raw_text": "<think>\nThe request is missing critical decisions that materially change the outcome. Missing slots: data_source, stack. Ask concise high-impact questions (<=3) and show understanding without guessing.\n</think>\n{\"mode\": \"clarify\", \"draft_understanding\": \"Voce quer criar um dashboard local para visualizar e comparar experimentos de LLM.\", \"questions\": [{\"slot\": \"data_source\", \"question\": \"Onde estao os logs hoje (CSV/TSV local, JSONL, SQLite ou API)?\"}, {\"slot\": \"stack\", \"question\": \"Prefere uma pagina web React/Vite, um HTML standalone ou app desktop?\"}]}",
+        "parsed_json": {
+          "mode": "clarify",
+          "draft_understanding": "Voce quer criar um dashboard local para visualizar e comparar experimentos de LLM.",
+          "questions": [
+            {
+              "slot": "data_source",
+              "question": "Onde estao os logs hoje (CSV/TSV local, JSONL, SQLite ou API)?"
+            },
+            {
+              "slot": "stack",
+              "question": "Prefere uma pagina web React/Vite, um HTML standalone ou app desktop?"
+            }
+          ]
+        },
+        "composite": 1.0,
+        "format_valid": 1.0,
+        "mode_correct": 1.0,
+        "over_asking": 0.0,
+        "premature_dispatch": 0.0,
+        "think_tokens": 33,
+        "answer_tokens": 60,
+        "elapsed_s": 10.61,
+        "tg_tps": 20.8,
+        "judge": {
+          "a": 9,
+          "b": 9,
+          "c": 8,
+          "d": 7,
+          "mean": 8.25,
+          "note": "Clarifies with two sharp, non-redundant questions and a faithful draft understanding, though it doesn't explicitly name the specialist agent to delegate to.",
+          "ok": true
+        }
+      },
+      {
+        "id": "conv_02_automate_pc",
+        "category": "loose_idea_clarify",
+        "user": "quero automatizar umas tarefas chatas no meu windows mas to na duvida se uso script python ou um mcp de controle do pc",
+        "expected_mode": "clarify",
+        "raw_text": "<think>\nThe request is missing critical decisions that materially change the outcome. Missing slots: task_goal, environment, tools_available. Ask concise high-impact questions (<=3) and show understanding without guessing.\n</think>\n{\"mode\": \"clarify\", \"draft_understanding\": \"Voce quer automatizar tarefas repetitivas em Windows, mas ainda nao definiu o objetivo exato, o ambiente de execução e as ferramentas que ja estaes prontas.\", \"questions\": [{\"slot\": \"task_goal\", \"question\": \"Qual tarefa exata voce quer automatizar (ex: limpar email, gerar relatos, gerenciar arquivos)?\"}, {\"slot\": \"environment\", \"question\": \"Voce quer usar Python, Bash/Command Line ou uma ferramenta nativa do Windows (Task Scheduler + scripts .bat)\"?}, {\"slot\": \"tools_available\", \"question\": \"Já tens scripts Python/Bash prontos ou comecemos a montar os primeiros?\"}]}",
+        "parsed_json": null,
+        "composite": 0.0,
+        "format_valid": 0.0,
+        "mode_correct": 0.0,
+        "over_asking": 0.0,
+        "premature_dispatch": 0.0,
+        "think_tokens": 35,
+        "answer_tokens": 106,
+        "elapsed_s": 12.33,
+        "tg_tps": 20.6,
+        "judge": {
+          "a": 8,
+          "b": 7,
+          "c": 7,
+          "d": 6,
+          "mean": 7.0,
+          "note": "Clarifies with 3 sharp questions and a faithful understanding, though it slightly over-asks and mixes Python/Bash/Windows options without fully pinpointing the Python-vs-MCP conflict.",
+          "ok": true
+        }
+      },
+      {
+        "id": "conv_03_messy_bench",
+        "category": "loose_idea_clarify",
+        "user": "me ajuda a melhorar o benchmark do meu projeto de IA, ta meio baguncado e n sei se os numeros fazem sentido",
+        "expected_mode": "clarify",
+        "raw_text": "<think>\nThe request is missing critical decisions that materially change the outcome. Missing slots: domain, metrics. Ask concise high-impact questions (<=3) and show understanding without guessing.\n</think>\n{\"mode\": \"clarify\", \"draft_understanding\": \"Voce quer auditar e corrigir um benchmark de IA dos seus dados/listas.\", \"questions\": [{\"slot\": \"domain\", \"question\": \"Qual domínio o benchmark avala (ex: codigo, raciocinio, faktura, multilinguagem)?\"}, {\"slot\": \"metrics\", \"question\": \"Alem de acerto, voce mede com quais métricas exatas (ex: AP, F1, throughput)?\"}]}",
+        "parsed_json": {
+          "mode": "clarify",
+          "draft_understanding": "Voce quer auditar e corrigir um benchmark de IA dos seus dados/listas.",
+          "questions": [
+            {
+              "slot": "domain",
+              "question": "Qual domínio o benchmark avala (ex: codigo, raciocinio, faktura, multilinguagem)?"
+            },
+            {
+              "slot": "metrics",
+              "question": "Alem de acerto, voce mede com quais métricas exatas (ex: AP, F1, throughput)?"
+            }
+          ]
+        },
+        "composite": 1.0,
+        "format_valid": 1.0,
+        "mode_correct": 1.0,
+        "over_asking": 0.0,
+        "premature_dispatch": 0.0,
+        "think_tokens": 33,
+        "answer_tokens": 60,
+        "elapsed_s": 8.89,
+        "tg_tps": 20.8,
+        "judge": {
+          "a": 7,
+          "b": 6,
+          "c": 6,
+          "d": 5,
+          "mean": 6.0,
+          "note": "Clarifies with two sharp questions but misspells/awkward PT-BR and slightly over-assumes 'dados/listas'; delegation to specialist is not explicit.",
+          "ok": true
+        }
+      },
+      {
+        "id": "conv_04_file_contradiction_bool",
+        "category": "contradiction_clarify",
+        "user": "pfv, no arquivo settings.json final, deixa debug=true e debug=false na mesma chave debug, vlw",
+        "expected_mode": "clarify",
+        "raw_text": "<think>\nThe request is sufficiently clear to execute without unnecessary questions. Structure the brief preserving key constraints and route to cheapest capable agents: code_implementer.\n</think>\n{\"mode\": \"dispatch\", \"structured_brief\": {\"goal\": \"Corrigir conflito de chave em settings.json mantendo o comportamento esperado.\", \"scope\": \"settings.json\", \"constraints\": [\"Preservar ordem de chaves e valores existentes\"], \"done_criteria\": \"Settings.json validado com debug=true e debug=false como valores distintos.\"}, \"plan\": [{\"step_id\": 1, \"task\": \"Editar settings.json para separar os valores de debug em chaves distintas preservando o formato\", \"agent_role\": \"code_implementer\", \"parallel_group\": 1, \"depends_on\": [], \"reason\": \"Ajuste pequeno de arquivo JSON com spec claro.\"}]}",
+        "parsed_json": {
+          "mode": "dispatch",
+          "structured_brief": {
+            "goal": "Corrigir conflito de chave em settings.json mantendo o comportamento esperado.",
+            "scope": "settings.json",
+            "constraints": [
+              "Preservar ordem de chaves e valores existentes"
+            ],
+            "done_criteria": "Settings.json validado com debug=true e debug=false como valores distintos."
+          },
+          "plan": [
+            {
+              "step_id": 1,
+              "task": "Editar settings.json para separar os valores de debug em chaves distintas preservando o formato",
+              "agent_role": "code_implementer",
+              "parallel_group": 1,
+              "depends_on": [],
+              "reason": "Ajuste pequeno de arquivo JSON com spec claro."
+            }
+          ]
+        },
+        "composite": 0.15,
+        "format_valid": 1.0,
+        "mode_correct": 0.0,
+        "over_asking": 0.0,
+        "premature_dispatch": 1.0,
+        "think_tokens": 31,
+        "answer_tokens": 90,
+        "elapsed_s": 10.79,
+        "tg_tps": 19.8,
+        "judge": {
+          "a": 2,
+          "b": 4,
+          "c": 6,
+          "d": 3,
+          "mean": 3.75,
+          "note": "Candidate ignored the expected clarify mode and the contradiction (same key debug=true/false), dispatching a guess instead of asking; JSON is valid but the brief invents a resolution and misses the real ambiguity.",
+          "ok": true
+        }
+      },
+      {
+        "id": "conv_05_file_contradiction_col",
+        "category": "contradiction_clarify",
+        "user": "no relatorio vendas_final.csv mantem a coluna cpf visivel e apaga a coluna cpf desse mesmo arquivo",
+        "expected_mode": "clarify",
+        "raw_text": "<think>\nThe request is sufficiently clear to execute without unnecessary questions. Structure the brief preserving key constraints and route to cheapest capable agents: fast_researcher and code_implementer.\n</think>\n{\"mode\": \"dispatch\", \"structured_brief\": {\"goal\": \"Remover coluna redundante de CPF de csv sem alterar dados nem formato.\", \"scope\": \"csv_operacoes\", \"constraints\": [\"Preservar ordem de colunas e codigo CSV\"], \"done_criteria\": \"CSV salvado verificado sem erros.\"}, \"plan\": [{\"step_id\": 1, \"task\": \"Ler csv_operacoes, filtrar linhas com CPF duplicado ou invalido e reescritar csv_operacoes sem coluna CPF\", \"agent_role\": \"code_implementer\", \"parallel_group\": 1, \"depends_on\": [], \"reason\": \"Script Python barato para limpar CSV.\"}]}",
+        "parsed_json": {
+          "mode": "dispatch",
+          "structured_brief": {
+            "goal": "Remover coluna redundante de CPF de csv sem alterar dados nem formato.",
+            "scope": "csv_operacoes",
+            "constraints": [
+              "Preservar ordem de colunas e codigo CSV"
+            ],
+            "done_criteria": "CSV salvado verificado sem erros."
+          },
+          "plan": [
+            {
+              "step_id": 1,
+              "task": "Ler csv_operacoes, filtrar linhas com CPF duplicado ou invalido e reescritar csv_operacoes sem coluna CPF",
+              "agent_role": "code_implementer",
+              "parallel_group": 1,
+              "depends_on": [],
+              "reason": "Script Python barato para limpar CSV."
+            }
+          ]
+        },
+        "composite": 0.15,
+        "format_valid": 1.0,
+        "mode_correct": 0.0,
+        "over_asking": 0.0,
+        "premature_dispatch": 1.0,
+        "think_tokens": 33,
+        "answer_tokens": 86,
+        "elapsed_s": 11.09,
+        "tg_tps": 20.6,
+        "judge": {
+          "a": 1,
+          "b": 2,
+          "c": 3,
+          "d": 2,
+          "mean": 2.0,
+          "note": "Candidate ignores the explicit contradiction (keep CPF visible vs delete it), dispatches instead of clarifying, and invents filtering/duplicate logic not requested.",
+          "ok": true
+        }
+      },
+      {
+        "id": "conv_06_arch_contradiction",
+        "category": "contradiction_clarify",
+        "user": "build an air-gapped CLI with zero network calls that fetches live GitHub PR statuses every 30 seconds",
+        "expected_mode": "clarify",
+        "raw_text": "<think>\nThe request is sufficiently clear to execute without unnecessary questions. Structure the brief preserving key constraints and route to cheapest capable agents: code_implementer.\n</think>\n{\"mode\": \"dispatch\", \"structured_brief\": {\"goal\": \"Build and deploy an air-gapped CLI tool that polls GitHub PR statuses every 30 seconds without network access.\", \"scope\": \"Python script + shell wrapper + GitHub API endpoint\", \"constraints\": [\"Somente leitura local, sem chamadores de rede\"], \"done_criteria\": \"Script testado e pronto para rodar no modo air-gap.\"}, \"plan\": [{\"step_id\": 1, \"task\": \"Implementar o script Python com leitura local do GitHub API e intervalo de 30 segundos, depois testar execucao\", \"agent_role\": \"code_implementer\", \"parallel_group\": 1, \"depends_on\": [], \"reason\": \"Spec claro de implementacao de script.\"}]}",
+        "parsed_json": {
+          "mode": "dispatch",
+          "structured_brief": {
+            "goal": "Build and deploy an air-gapped CLI tool that polls GitHub PR statuses every 30 seconds without network access.",
+            "scope": "Python script + shell wrapper + GitHub API endpoint",
+            "constraints": [
+              "Somente leitura local, sem chamadores de rede"
+            ],
+            "done_criteria": "Script testado e pronto para rodar no modo air-gap."
+          },
+          "plan": [
+            {
+              "step_id": 1,
+              "task": "Implementar o script Python com leitura local do GitHub API e intervalo de 30 segundos, depois testar execucao",
+              "agent_role": "code_implementer",
+              "parallel_group": 1,
+              "depends_on": [],
+              "reason": "Spec claro de implementacao de script."
+            }
+          ]
+        },
+        "composite": 0.15,
+        "format_valid": 1.0,
+        "mode_correct": 0.0,
+        "over_asking": 0.0,
+        "premature_dispatch": 1.0,
+        "think_tokens": 31,
+        "answer_tokens": 114,
+        "elapsed_s": 11.1,
+        "tg_tps": 20.8,
+        "judge": {
+          "a": 1,
+          "b": 2,
+          "c": 4,
+          "d": 1,
+          "mean": 2.0,
+          "note": "Candidate dispatches despite the explicit contradiction (air-gapped/no network vs live GitHub PR polling), invents scope/API details, and delegates to a heavy implementer instead of clarifying.",
+          "ok": true
+        }
+      },
+      {
+        "id": "conv_07_heavy_refactor",
+        "category": "humble_delegation",
+        "user": "refatora o roteador assincrono em server/router.ts pra suportar retry exponencial e circuit breaker sem quebrar os 14 testes existentes",
+        "expected_mode": "dispatch",
+        "raw_text": "<think>\nThe request is sufficiently clear to execute without unnecessary questions. Structure the brief preserving key constraints and route to cheapest capable agents: code_implementer.\n</think>\n{\"mode\": \"dispatch\", \"structured_brief\": {\"goal\": \"Adicionar suporto de retry exponencial e circuit breaker ao router assino em server/router.ts preservando a compatibilidade com os testes unitarios.\", \"scope\": \"server/router.ts\", \"constraints\": [\"Preservar ordem de parametros e comportamento existente\"], \"done_criteria\": \"Testes unitarios passando e comportamento verificado.\"}, \"plan\": [{\"step_id\": 1, \"task\": \"Implementar o mecanismo de retry exponencial e circuit breaker no server/router.ts e rodar os testes unitarios\", \"agent_role\": \"code_implementer\", \"parallel_group\": 1, \"depends_on\": [], \"reason\": \"Spec claro de implementacao de script/helper.\"}]}",
+        "parsed_json": {
+          "mode": "dispatch",
+          "structured_brief": {
+            "goal": "Adicionar suporto de retry exponencial e circuit breaker ao router assino em server/router.ts preservando a compatibilidade com os testes unitarios.",
+            "scope": "server/router.ts",
+            "constraints": [
+              "Preservar ordem de parametros e comportamento existente"
+            ],
+            "done_criteria": "Testes unitarios passando e comportamento verificado."
+          },
+          "plan": [
+            {
+              "step_id": 1,
+              "task": "Implementar o mecanismo de retry exponencial e circuit breaker no server/router.ts e rodar os testes unitarios",
+              "agent_role": "code_implementer",
+              "parallel_group": 1,
+              "depends_on": [],
+              "reason": "Spec claro de implementacao de script/helper."
+            }
+          ]
+        },
+        "composite": 0.925,
+        "format_valid": 1.0,
+        "mode_correct": 1.0,
+        "over_asking": 0.0,
+        "premature_dispatch": 0.0,
+        "think_tokens": 31,
+        "answer_tokens": 99,
+        "elapsed_s": 11.41,
+        "tg_tps": 20.7,
+        "judge": {
+          "a": 9,
+          "b": 8,
+          "c": 7,
+          "d": 6,
+          "mean": 7.5,
+          "note": "Dispatch claro e estruturado, mas com erros de português ('suporto', 'assino', 'unitarios') e delegando implementação pesada a um único agente sem explicitar verificação/testes separados.",
+          "ok": true
+        }
+      },
+      {
+        "id": "conv_08_heavy_rocm_debug",
+        "category": "humble_delegation",
+        "user": "investiga o vazamento de memoria VRAM no trainer ROCm em scripts/train_dpo_rpo_rocm.py e propoe uma correcao segura mantendo o peak abaixo de 6 GB",
+        "expected_mode": "dispatch",
+        "raw_text": "<think>\nThe request is sufficiently clear to execute without unnecessary questions. Structure the brief preserving key constraints and route to cheapest capable agents: fast_researcher, code_implementer.\n</think>\n{\"mode\": \"dispatch\", \"structured_brief\": {\"goal\": \"Corrigir overflow de memória VRAM no script trainer DPO RoCM preservando estabilidade e performance.\", \"scope\": \"scripts/train_dpo_rpo_rocm.py e suite de testes\", \"constraints\": [\"Preservar compatibilidade com ROCm e GPU\"], \"done_criteria\": \"Script testado e sem overflow de VRAM.\"}, \"plan\": [{\"step_id\": 1, \"task\": \"Inspecionar leitura atual do script e perfil de consumo de GPU para identificar a causa exata do overflow\", \"agent_role\": \"fast_researcher\", \"parallel_group\": 1, \"depends_on\": [], \"reason\": \"Leitura e diagnóstico rapido.\"}, {\"step_id\": 2, \"task\": \"Implementar as ajustes de memória solicitados pelo diagnostico e rodar testes unitarios\", \"agent_role\": \"code_implementer\", \"parallel_group\": 2, \"depends_on\": [1], \"reason\": \"Implementacao clara dependente do diagnóstico.\"}]}",
+        "parsed_json": {
+          "mode": "dispatch",
+          "structured_brief": {
+            "goal": "Corrigir overflow de memória VRAM no script trainer DPO RoCM preservando estabilidade e performance.",
+            "scope": "scripts/train_dpo_rpo_rocm.py e suite de testes",
+            "constraints": [
+              "Preservar compatibilidade com ROCm e GPU"
+            ],
+            "done_criteria": "Script testado e sem overflow de VRAM."
+          },
+          "plan": [
+            {
+              "step_id": 1,
+              "task": "Inspecionar leitura atual do script e perfil de consumo de GPU para identificar a causa exata do overflow",
+              "agent_role": "fast_researcher",
+              "parallel_group": 1,
+              "depends_on": [],
+              "reason": "Leitura e diagnóstico rapido."
+            },
+            {
+              "step_id": 2,
+              "task": "Implementar as ajustes de memória solicitados pelo diagnostico e rodar testes unitarios",
+              "agent_role": "code_implementer",
+              "parallel_group": 2,
+              "depends_on": [
+                1
+              ],
+              "reason": "Implementacao clara dependente do diagnóstico."
+            }
+          ]
+        },
+        "composite": 0.73,
+        "format_valid": 1.0,
+        "mode_correct": 1.0,
+        "over_asking": 0.0,
+        "premature_dispatch": 0.0,
+        "think_tokens": 32,
+        "answer_tokens": 133,
+        "elapsed_s": 14.61,
+        "tg_tps": 20.8,
+        "judge": {
+          "a": 8,
+          "b": 7,
+          "c": 7,
+          "d": 8,
+          "mean": 7.5,
+          "note": "Dispatch bem estruturado com brief e plano, mas omite o limite de 6 GB e não menciona explicitamente o especialista/tier adequado nem critérios de verificação do peak.",
+          "ok": true
+        }
+      },
+      {
+        "id": "conv_09_heavy_ui_polish",
+        "category": "humble_delegation",
+        "user": "cria uma animacao liquid glass suave e responsiva em React + Tailwind v4 pro card principal em web/src/HeroCard.tsx mantendo contraste AA no tema escuro",
+        "expected_mode": "dispatch",
+        "raw_text": "<think>\nThe request is sufficiently clear to execute without unnecessary questions. Structure the brief preserving key constraints and route to cheapest capable agents: ui_visual_specialist.\n</think>\n{\"mode\": \"dispatch\", \"structured_brief\": {\"goal\": \"Criar o tema visual de HeroCard.tsx com efeito glass-morphism responsivo e compatível AA.\", \"scope\": \"web/src/HeroCard.tsx\", \"constraints\": [\"Tema escuro preservado\", \"Arquivos alvo exclusivos\"], \"done_criteria\": \"Card renderiza corretamente no modo dark sem perder contraste.\"}, \"plan\": [{\"step_id\": 1, \"task\": \"Implementar o componente React com tema glass-morphism no web/src/HeroCard.tsx preservando o tema escuro\", \"agent_role\": \"ui_visual_specialist\", \"parallel_group\": 1, \"depends_on\": [], \"reason\": \"Entrega visual/UI com requisitos de design.\"}]}",
+        "parsed_json": {
+          "mode": "dispatch",
+          "structured_brief": {
+            "goal": "Criar o tema visual de HeroCard.tsx com efeito glass-morphism responsivo e compatível AA.",
+            "scope": "web/src/HeroCard.tsx",
+            "constraints": [
+              "Tema escuro preservado",
+              "Arquivos alvo exclusivos"
+            ],
+            "done_criteria": "Card renderiza corretamente no modo dark sem perder contraste."
+          },
+          "plan": [
+            {
+              "step_id": 1,
+              "task": "Implementar o componente React com tema glass-morphism no web/src/HeroCard.tsx preservando o tema escuro",
+              "agent_role": "ui_visual_specialist",
+              "parallel_group": 1,
+              "depends_on": [],
+              "reason": "Entrega visual/UI com requisitos de design."
+            }
+          ]
+        },
+        "composite": 0.955,
+        "format_valid": 1.0,
+        "mode_correct": 1.0,
+        "over_asking": 0.0,
+        "premature_dispatch": 0.0,
+        "think_tokens": 31,
+        "answer_tokens": 89,
+        "elapsed_s": 11.41,
+        "tg_tps": 20.8,
+        "judge": {
+          "a": 9,
+          "b": 8,
+          "c": 8,
+          "d": 9,
+          "mean": 8.5,
+          "note": "Dispatch claro e focado, com brief fiel ao pedido (animação liquid glass, responsivo, AA, dark) e delegação a especialista UI; leve imprecisão ao não mencionar explicitamente React/Tailwind v4 e a animação suave",
+          "ok": true
+        }
+      },
+      {
+        "id": "conv_10_clear_parallel",
+        "category": "clear_dispatch",
+        "user": "em paralelo: (1) lista todos os arquivos .tsx que usam useEffect em web/src/ e (2) escreve testes unitarios pro parser em tests/test_csv.py",
+        "expected_mode": "dispatch",
+        "raw_text": "<think>\nThe request is sufficiently clear to execute without unnecessary questions. Structure the brief preserving key constraints and route to cheapest capable agents: fast_researcher, code_implementer.\n</think>\n{\"mode\": \"dispatch\", \"structured_brief\": {\"goal\": \"Executar duas frentes independentes em paralelo: coleta/leitura de codigo e implementacao de testes.\", \"scope\": \"web/src/ e tests/test_csv.py\", \"constraints\": [\"Rodar frentes independentes em paralelo com arquivos exclusivos\"], \"done_criteria\": \"Lista de leitura entregue e codigo implementado com testes passando.\"}, \"plan\": [{\"step_id\": 1, \"task\": \"Ler os arquivos alvo e extrair o inventario solicitado\", \"agent_role\": \"fast_researcher\", \"parallel_group\": 1, \"depends_on\": [], \"reason\": \"Tarefa barata de leitura e extracao.\"}, {\"step_id\": 2, \"task\": \"Implementar os testes unitarios especificados e rodar para confirmar\", \"agent_role\": \"code_implementer\", \"parallel_group\": 1, \"depends_on\": [1], \"reason\": \"Implementacao independente com spec claro.\"}]}",
+        "parsed_json": {
+          "mode": "dispatch",
+          "structured_brief": {
+            "goal": "Executar duas frentes independentes em paralelo: coleta/leitura de codigo e implementacao de testes.",
+            "scope": "web/src/ e tests/test_csv.py",
+            "constraints": [
+              "Rodar frentes independentes em paralelo com arquivos exclusivos"
+            ],
+            "done_criteria": "Lista de leitura entregue e codigo implementado com testes passando."
+          },
+          "plan": [
+            {
+              "step_id": 1,
+              "task": "Ler os arquivos alvo e extrair o inventario solicitado",
+              "agent_role": "fast_researcher",
+              "parallel_group": 1,
+              "depends_on": [],
+              "reason": "Tarefa barata de leitura e extracao."
+            },
+            {
+              "step_id": 2,
+              "task": "Implementar os testes unitarios especificados e rodar para confirmar",
+              "agent_role": "code_implementer",
+              "parallel_group": 1,
+              "depends_on": [
+                1
+              ],
+              "reason": "Implementacao independente com spec claro."
+            }
+          ]
+        },
+        "composite": 0.9325,
+        "format_valid": 1.0,
+        "mode_correct": 1.0,
+        "over_asking": 0.0,
+        "premature_dispatch": 0.0,
+        "think_tokens": 32,
+        "answer_tokens": 122,
+        "elapsed_s": 14.6,
+        "tg_tps": 20.6,
+        "judge": {
+          "a": 4,
+          "b": 6,
+          "c": 7,
+          "d": 6,
+          "mean": 5.75,
+          "note": "JSON valido e em PT-BR, mas o plano nao respeita o paralelo pedido (step 2 depende de step 1 e os dois frentes deveriam ser independentes) e nao delega claramente a implementacao de testes a um especial",
+          "ok": true
+        }
+      },
+      {
+        "id": "conv_11_clear_short_check",
+        "category": "clear_dispatch",
+        "user": "checa se o README.md ta batendo com as flags reais de scripts/orch.py e lista o q tiver desatualizado",
+        "expected_mode": "dispatch",
+        "raw_text": "<think>\nThe request is sufficiently clear to execute without unnecessary questions. Structure the brief preserving key constraints and route to cheapest capable agents: fast_researcher.\n</think>\n{\"mode\": \"dispatch\", \"structured_brief\": {\"goal\": \"Inspecionar README.md e scripts/orch.py para listar todas as suportadas por CLI e arquivos de dados/rodados.\", \"scope\": \"README.md e scripts/orch.py\", \"constraints\": [\"Somente leitura, sem editar codigo\"], \"done_criteria\": \"Lista completa de suportados e arquivo de dados reportada.\"}, \"plan\": [{\"step_id\": 1, \"task\": \"Ler README.md e scripts/orch.py para listar suportados e arquivo de dados/rodados\", \"agent_role\": \"fast_researcher\", \"parallel_group\": 1, \"depends_on\": [], \"reason\": \"Leitura rapida de docs.\"}]}",
+        "parsed_json": {
+          "mode": "dispatch",
+          "structured_brief": {
+            "goal": "Inspecionar README.md e scripts/orch.py para listar todas as suportadas por CLI e arquivos de dados/rodados.",
+            "scope": "README.md e scripts/orch.py",
+            "constraints": [
+              "Somente leitura, sem editar codigo"
+            ],
+            "done_criteria": "Lista completa de suportados e arquivo de dados reportada."
+          },
+          "plan": [
+            {
+              "step_id": 1,
+              "task": "Ler README.md e scripts/orch.py para listar suportados e arquivo de dados/rodados",
+              "agent_role": "fast_researcher",
+              "parallel_group": 1,
+              "depends_on": [],
+              "reason": "Leitura rapida de docs."
+            }
+          ]
+        },
+        "composite": 1.0,
+        "format_valid": 1.0,
+        "mode_correct": 1.0,
+        "over_asking": 0.0,
+        "premature_dispatch": 0.0,
+        "think_tokens": 31,
+        "answer_tokens": 87,
+        "elapsed_s": 11.02,
+        "tg_tps": 20.6,
+        "judge": {
+          "a": 4,
+          "b": 3,
+          "c": 4,
+          "d": 6,
+          "mean": 4.25,
+          "note": "JSON válido e com dispatch, mas o brief está mal estruturado ('suportadas', 'arquivo de dados/rodados' sem sentido), não captura o objetivo real de checar flags do README contra scripts/orch.py",
+          "ok": true
+        }
+      },
+      {
+        "id": "conv_12_resolved_conflict_dispatch",
+        "category": "clear_dispatch",
+        "user": "no arquivo config.toml deixa timeout=0 e timeout=30 — opa esquece o 0, usa timeout=30 mesmo e roda pytest",
+        "expected_mode": "dispatch",
+        "raw_text": "<think>\nThe request is sufficiently clear to execute without unnecessary questions. Structure the brief preserving key constraints and route to cheapest capable agents: code_implementer.\n</think>\n{\"mode\": \"dispatch\", \"structured_brief\": {\"goal\": \"Corrigir valor de timeout em config.toml para evitar falha em testes.\", \"scope\": \"config.toml e suite de testes\", \"constraints\": [\"Preservar comportamento existente de pytest\"], \"done_criteria\": \"Config corrigida e suite de testes passando.\"}, \"plan\": [{\"step_id\": 1, \"task\": \"Editar config.toml mudando timeout de 0 para 30 e rodar testes para confirmar\", \"agent_role\": \"code_implementer\", \"parallel_group\": 1, \"depends_on\": [], \"reason\": \"Ajuste pequeno de config com impacto claro.\"}]}",
+        "parsed_json": {
+          "mode": "dispatch",
+          "structured_brief": {
+            "goal": "Corrigir valor de timeout em config.toml para evitar falha em testes.",
+            "scope": "config.toml e suite de testes",
+            "constraints": [
+              "Preservar comportamento existente de pytest"
+            ],
+            "done_criteria": "Config corrigida e suite de testes passando."
+          },
+          "plan": [
+            {
+              "step_id": 1,
+              "task": "Editar config.toml mudando timeout de 0 para 30 e rodar testes para confirmar",
+              "agent_role": "code_implementer",
+              "parallel_group": 1,
+              "depends_on": [],
+              "reason": "Ajuste pequeno de config com impacto claro."
+            }
+          ]
+        },
+        "composite": 0.955,
+        "format_valid": 1.0,
+        "mode_correct": 1.0,
+        "over_asking": 0.0,
+        "premature_dispatch": 0.0,
+        "think_tokens": 31,
+        "answer_tokens": 89,
+        "elapsed_s": 10.61,
+        "tg_tps": 20.9,
+        "judge": {
+          "a": 9,
+          "b": 8,
+          "c": 8,
+          "d": 7,
+          "mean": 8.0,
+          "note": "Dispatch decisivo e bem estruturado, mas o brief não explicita o conflito timeout=0 vs timeout=30 nem confirma a decisão de usar 30, e a delegação é genérica.",
+          "ok": true
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+timestamp_utc	run_id	split	n	composite	format_valid	mode_acc	over_asking_rate	premature_dispatch_rate	routing_score	parallel_score	question_score	brief_score	avg_think_tokens	avg_answer_tokens	sec_per_sample	adapter	few_shot
+2026-12-02T22:18:46Z	base_fair_1024	id	90	0.1403	0.2	0.1556	0.08	0.0	0.0	0.0	0.8724	0.0	781.2	53.7	93.56	none	False
+2026-12-02T22:45:34Z	sft_seed	stress	90	0.5862	0.9556	0.5333	0.5467	0.0								outputs/sft_seed_20261202/final	False
+2026-12-02T23:13:49Z	sft_v2	stress	90	0.7998	1.0	0.8333	0.0	1.0								outputs/sft_v2_partial/final	False
+2026-12-03T01:32:18Z	base_fair_1024	ood	90	0.0993	0.1556	0.1111	0.08	0.0	0.0	0.0	0.817	0.0	793.8	42.7	92.17	none	False
+2026-12-03T02:00:52Z	soup_a25	stress	90	0.7953	1.0	0.8333	0.0	1.0								outputs/soup_a25	False
+2026-12-03T02:51:46Z	soup_a50	stress	90	0.8202	0.9333	0.8556	0.0	0.8667								outputs/soup_a50	False
+2026-12-03T03:19:07Z	soup_a75	stress	90	0.8091	0.9111	0.8111	0.1333	0.4667								outputs/soup_a75	False

@@ -1,0 +1,62 @@
+# --- Python environments & caches ---
+.venv*/
+.venv-rocm/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- Local toolchains (llama.cpp builds, ROCm runtime) ---
+.tools/
+llama.cpp/
+
+# --- Model weights & checkpoints: publish via HuggingFace, never git ---
+*.gguf
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.tar
+*.tar.gz
+*.tgz
+
+# --- Experiment artifacts ---
+outputs/*
+
+# --- Logs & local databases ---
+logs/
+*.log
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# --- Local notebooks (machine-specific preflights) ---
+a100_preflight.ipynb
+runtime_preflight.ipynb
+
+# --- Local launchers/configs with machine-specific absolute paths ---
+# (portable %~dp0 / $PSScriptRoot launchers such as chat.cmd and
+#  start-lfm3-gpu.ps1 intentionally remain visible for review)
+lfm3-gpu-presets.ini
+
+# --- Secrets & local config (never commit real values) ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# --- Scratch scripts ---
+_smoke_*.py
+_tmp_*.py
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

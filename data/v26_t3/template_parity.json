@@ -1,0 +1,10 @@
+{
+  "match": true,
+  "preserve_thinking": false,
+  "server_chars": 370,
+  "local_chars": 370,
+  "server_has_history_think": false,
+  "local_has_history_think": false,
+  "first_diff": null,
+  "flags": "--jinja --no-reasoning-preserve"
+}

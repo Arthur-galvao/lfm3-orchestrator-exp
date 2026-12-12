@@ -181,7 +181,7 @@ orchestrator specialist; stop iterating on this base.
 
 ## Quickstart
 
-Download the GGUF from the HuggingFace release (or build it with
+Download the GGUF from [Hugging Face](https://huggingface.co/uno-neon/lfm3-1.7b-t3-orchestrator) (or build it with
 `scripts/merge_and_export.py`), then:
 
 ```powershell

@@ -57,7 +57,7 @@ Honest results, no hype:
   longer predict blind quality — the 1.7B Pareto frontier for this recipe.
   DPO churn on `v24` stops here.
 
-Artifacts (HuggingFace):
+Artifacts ([Hugging Face](https://huggingface.co/uno-neon/lfm3-1.7b-t3-orchestrator)):
 
 - **`v24_champion_q8_0.gguf`** — default general checkpoint, top 1.7B in all 4
   judging rounds of one saved run (`5.31`, `4.86`, `5.60`, `5.41`). 1,846,237,728 B,

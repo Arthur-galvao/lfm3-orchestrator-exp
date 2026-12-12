@@ -40,6 +40,7 @@ pipeline_tag: text-generation
 
 - **Base:** [`LiquidAI/LFM3-1.7B`](https://huggingface.co/LiquidAI/LFM3-1.7B) (tri-hybrid
   shortconv + SWA + full attention).
+- **Code, evals and experiment log:** [GitHub](https://github.com/Arthur-galvao/lfm3-orchestrator-exp)
 - **This checkpoint (`v24_champion`, Q8_0 GGUF, 1,846,237,728 bytes):**
   SHA-256 `7d98943ee0321d806893dfdf4b51d9994de1b18228b199d1fcfd1fcdd69c23d8`.
   Selected as Stage-6 champion: best mean structural score on 48 unseen prompts

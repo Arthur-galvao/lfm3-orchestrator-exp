@@ -3,7 +3,7 @@
 ## GitHub Release `v1.0` (`v24_champion`)
 
 **LFM3-1.7B T3 Orchestrator (`v24_champion`, Q8_0 GGUF)** — an ultra-fast local
-front door for T3 Code / OpenCode: ~115 tok/s on an RX 7600 8 GB (~1.8 s/turn),
+front door for T3 Code / OpenCode: ~105–115 tok/s on an RX 7600 8 GB (~1.8 s/turn),
 100% valid JSON/tool-call format on the locked held-out set, native
 `<tool_call><function=delegate_task>` delegation plus grounded local memory
 (SQLite FTS5/BM25, <10 ms, 0 VRAM).

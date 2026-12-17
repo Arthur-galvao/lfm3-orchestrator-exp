@@ -1,7 +1,7 @@
 # LFM3-1.7B T3 Orchestrator — ultra-fast local front door
 
 > **PT-BR (resumo):** orquestrador local de 1,7B (fine-tune de
-> `LiquidAI/LFM3-1.7B`, GGUF Q8_0) que roda a ~115 tok/s numa RX 7600 8 GB
+> `LiquidAI/LFM3-1.7B`, GGUF Q8_0) que roda a ~105–115 tok/s numa RX 7600 8 GB
 > (~1,8 s/turno). Ele **não** faz o trabalho pesado: faz triagem
 > (esclarecer vs. despachar), estrutura pedidos vagos e delega via
 > `<tool_call><function=delegate_task>` para agentes/models mais fortes,
@@ -18,7 +18,7 @@ memory (`GroundedMemoStore`, SQLite FTS5/BM25, <10 ms lookup, 0 VRAM) replaces
 parametric memorization: facts are either retrieved or the model abstains with
 `NOT_IN_MEMORY`.
 
-Measured on an **RX 7600 8 GB** with `llama-server` b12939: **~115 tok/s,
+Measured on an **RX 7600 8 GB** with `llama-server` b12939: **~105–115 tok/s,
 ~1.8 s/turn**, 100% valid output format on the locked held-out set.
 
 **Release status (Stage 9, 2026-12-09) — two checkpoints, final:**

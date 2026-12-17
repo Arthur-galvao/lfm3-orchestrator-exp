@@ -29,7 +29,7 @@ pipeline_tag: text-generation
 # LFM3-1.7B T3 Orchestrator (`v24_champion`)
 
 > **PT-BR:** orquestrador local de 1,7B (fine-tune de `LiquidAI/LFM3-1.7B`, GGUF Q8_0)
-> que roda a ~115 tok/s numa RX 7600 8 GB (~1,8 s/turno). Ele **não** executa o trabalho
+> que roda a ~105–115 tok/s numa RX 7600 8 GB (~1,8 s/turno). Ele **não** executa o trabalho
 > pesado: ele faz triagem na porta de entrada — esclarece quando falta informação crítica,
 > estrutura pedidos vagos e delega subtarefas via `<tool_call><function=delegate_task>`
 > para agentes/LLMs mais fortes, usando memória local fundamentada
@@ -45,7 +45,7 @@ pipeline_tag: text-generation
   SHA-256 `7d98943ee0321d806893dfdf4b51d9994de1b18228b199d1fcfd1fcdd69c23d8`.
   Selected as Stage-6 champion: best mean structural score on 48 unseen prompts
   (`0.8594`; pass@1 is `0.7292` under the runner used for later versions), `xml_valid = 1.0`, `role=work` leaks = 0, healthy `<think>` ≈ 46 tokens.
-- **Speed (RX 7600 8 GB, `llama-server` b12939, Vulkan):** ~115 tok/s decode,
+- **Speed (RX 7600 8 GB, `llama-server` b12939, Vulkan):** ~105–115 tok/s decode,
   ~1.8 s/turn on the locked held-out set — roughly **64× faster per turn than the
   26.4B reference model** used for comparison (13.2 tok/s, 114.5 s/turn).
 - **Blind review:** top 1.7B model in 4 blind judging rounds **of one saved run**
